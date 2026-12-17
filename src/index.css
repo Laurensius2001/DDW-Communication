@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+
+  /* DDW Communication Official Brief 2027 Palette */
+  --color-ddw-charcoal: var(--ddw-charcoal);
+  --color-ddw-ivory: var(--ddw-ivory);
+  --color-ddw-plinth: var(--ddw-plinth);
+  --color-ddw-white: var(--ddw-white);
+  --color-ddw-stone: var(--ddw-stone);
+  --color-ddw-stone-dark: var(--ddw-stone-dark);
+  --color-ddw-champagne: var(--ddw-champagne);
+  --color-ddw-champagne-soft: var(--ddw-champagne-soft);
+
+  /* shadcn/ui semantic bindings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+:root {
+  /* Core Brief 2027 Color Tokens */
+  --ddw-charcoal: #111111;
+  --ddw-ivory: #f5f3ef;
+  --ddw-plinth: #e7e3da;
+  --ddw-overlay: rgba(238, 234, 227, 0.985);
+  --ddw-white: #ffffff;
+  --ddw-stone: #a39f98;
+  --ddw-stone-dark: #66625b;
+  --ddw-champagne: #b09b72;
+  --ddw-champagne-soft: #dfd5c0;
+
+  /* Semantic UI Tokens mapped to DDW Editorial System */
+  --background: var(--ddw-ivory);
+  --foreground: var(--ddw-charcoal);
+  --card: var(--ddw-white);
+  --card-foreground: var(--ddw-charcoal);
+  --popover: var(--ddw-charcoal);
+  --popover-foreground: var(--ddw-ivory);
+  --primary: var(--ddw-charcoal);
+  --primary-foreground: var(--ddw-ivory);
+  --secondary: var(--ddw-plinth);
+  --secondary-foreground: var(--ddw-charcoal);
+  --muted: var(--ddw-plinth);
+  --muted-foreground: var(--ddw-stone-dark);
+  --accent: var(--ddw-champagne-soft);
+  --accent-foreground: var(--ddw-charcoal);
+  --destructive: #9f2d2d;
+  --border: rgba(17, 17, 17, 0.12);
+  --input: rgba(17, 17, 17, 0.2);
+  --ring: var(--ddw-champagne);
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    background-color: var(--ddw-ivory);
+    color: var(--ddw-charcoal);
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--ddw-champagne-soft);
+    color: var(--ddw-charcoal);
+  }
+}
+
+/* ==========================================================================
+   CSS Design Awards-Inspired Editorial Signature Motifs
+   Adapted to DDW Communication Brief 2027 (Ivory / Charcoal / Champagne)
+   ========================================================================== */
+
+/* Container matching architectural 1280px gallery rhythm */
+.editorial-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .editorial-container {
+    padding-inline: 32px;
+  }
+}
+
+/* Feathered fixed header halo — content softly dissolves under navbar */
+.editorial-header-feather {
+  background-color: var(--ddw-ivory);
+  box-shadow: var(--ddw-ivory) 0px 0px 16px 20px;
+}
+
+/* Signature offset Champagne highlight block (collapses 125% -> 25% on hover) */
+.editorial-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  color: var(--ddw-charcoal);
+  cursor: pointer;
+}
+
+.editorial-btn::before {
+  content: "";
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.18em;
+  width: min(84px, 72%);
+  height: 128%;
+  background-color: var(--ddw-champagne-soft);
+  z-index: -1;
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.editorial-btn:hover::before,
+.editorial-btn:focus-visible::before {
+  height: 26%;
+  background-color: var(--ddw-champagne);
+}
+
+/* Fullscreen overlay menu link with horizontal sliding Champagne highlight */
+.editorial-menu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: var(--ddw-charcoal);
+}
+
+.editorial-menu-link::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  bottom: -0.15em;
+  width: 0;
+  height: 115%;
+  background-color: var(--ddw-champagne-soft);
+  z-index: -1;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-menu-link:hover::before,
+.editorial-menu-link:focus-visible::before {
+  width: 96px;
+}
+
+/* Shadow-to-flat hero featured photograph */
+.editorial-hero-media {
+  box-shadow: 10px 18px 38px -6px rgba(17, 17, 17, 0.24);
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-hero-media:hover {
+  box-shadow: 0px 0px 0px 0px rgba(17, 17, 17, 0);
+}
+
+/* Editorial card hover zoom-settle overlay (scale 1.02 -> 1.00) */
+.editorial-card-overlay {
+  opacity: 0;
+  transform: scale(1.02);
+  background-color: rgba(17, 17, 17, 0.9);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .editorial-card-overlay,
+.group:focus-within .editorial-card-overlay {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Gradient-faded single-line title (replaces ellipsis) */
+.editorial-title-fade {
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.editorial-title-fade::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(to right, rgba(245, 243, 239, 0), var(--ddw-ivory));
+  pointer-events: none;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   3-Column Editorial Project Detail View Utilities
+   ========================================================================== */
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.minimap-thumb {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease,
+    outline-color 0.3s ease;
+}
+
+.minimap-thumb.is-active {
+  opacity: 1;
+  transform: scale(1.08);
+  outline: 1.5px solid var(--ddw-champagne);
+  outline-offset: 2px;
+}
+
+.showcase-frame img {
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-frame:hover img {
+  transform: scale(1.018);
+}
+
+@keyframes detailImageRise {
+  from {
+    opacity: 0;
+    transform: translateY(64px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-detail-hero {
+  opacity: 0;
+  animation: detailImageRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes metaLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-meta-in {
+  opacity: 0;
+  animation: metaLineIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes detailSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-detail-minimap {
+  opacity: 0;
+  animation: detailSlideRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
