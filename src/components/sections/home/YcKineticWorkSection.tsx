@@ -1,5 +1,11 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -36,7 +42,9 @@ interface ClientBadge {
   startAt: number
   duration: number
   endY: string
-  mobileRotateClass: string
+  mobileStartRotate: number
+  mobileEndRotate: number
+  mobileStartX: number
   mobileStickyTopClass: string
 }
 
@@ -53,7 +61,9 @@ const CLIENT_BADGES: ClientBadge[] = [
     startAt: 0.21,
     duration: 0.52,
     endY: '-90vh',
-    mobileRotateClass: 'rotate-[8deg]',
+    mobileStartRotate: -8,
+    mobileEndRotate: 8,
+    mobileStartX: -22,
     mobileStickyTopClass: 'top-[calc(13svh+166px)]',
   },
   {
@@ -67,7 +77,9 @@ const CLIENT_BADGES: ClientBadge[] = [
     startAt: 0.26,
     duration: 0.52,
     endY: '-86vh',
-    mobileRotateClass: 'rotate-[13deg]',
+    mobileStartRotate: -4,
+    mobileEndRotate: 13,
+    mobileStartX: 24,
     mobileStickyTopClass: 'top-[calc(13svh+172px)]',
   },
   {
@@ -81,7 +93,9 @@ const CLIENT_BADGES: ClientBadge[] = [
     startAt: 0.31,
     duration: 0.54,
     endY: '-68vh',
-    mobileRotateClass: 'rotate-[2deg]',
+    mobileStartRotate: 16,
+    mobileEndRotate: 2,
+    mobileStartX: -20,
     mobileStickyTopClass: 'top-[calc(13svh+176px)]',
   },
   {
@@ -95,7 +109,9 @@ const CLIENT_BADGES: ClientBadge[] = [
     startAt: 0.36,
     duration: 0.52,
     endY: '-66vh',
-    mobileRotateClass: '-rotate-[1deg]',
+    mobileStartRotate: -15,
+    mobileEndRotate: -1,
+    mobileStartX: 22,
     mobileStickyTopClass: 'top-[calc(13svh+180px)]',
   },
   {
@@ -109,10 +125,74 @@ const CLIENT_BADGES: ClientBadge[] = [
     startAt: 0.43,
     duration: 0.57,
     endY: '2vh',
-    mobileRotateClass: '-rotate-[7deg]',
+    mobileStartRotate: 10,
+    mobileEndRotate: -7,
+    mobileStartX: -18,
     mobileStickyTopClass: 'top-[calc(13svh+188px)]',
   },
 ]
+
+interface MobileStickyDeckCardProps {
+  badge: ClientBadge
+  index: number
+  isLast: boolean
+}
+
+function MobileStickyDeckCard({
+  badge,
+  index,
+  isLast,
+}: MobileStickyDeckCardProps) {
+  // Normal-flow 0px sentinel right before the sticky card so scrollYProgress tracks
+  // smoothly from the bottom viewport edge up to the exact sticky lock position
+  const anchorRef = useRef<HTMLDivElement | null>(null)
+  const prefersReducedMotion = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: anchorRef,
+    offset: ['start 102%', 'start 34%'],
+  })
+
+  const rotate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [badge.mobileStartRotate, badge.mobileEndRotate],
+  )
+  const x = useTransform(scrollYProgress, [0, 1], [badge.mobileStartX, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1])
+
+  return (
+    <Fragment>
+      <div
+        ref={anchorRef}
+        aria-hidden="true"
+        className="pointer-events-none h-0 w-full"
+      />
+      <div
+        style={{ zIndex: 20 + index }}
+        className={`sticky ${badge.mobileStickyTopClass} mx-auto w-[72vw] max-w-[284px]`}
+      >
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? { rotate: badge.mobileEndRotate }
+              : { rotate, x, scale }
+          }
+          className={`flex aspect-[16/11] w-full transform-gpu flex-col items-center justify-center rounded-[20px] px-6 text-center shadow-[0_14px_34px_rgba(17,17,17,0.14)] will-change-transform [backface-visibility:hidden] ${badge.bgClass} ${badge.textClass}`}
+        >
+          <span className="font-[family-name:var(--font-display)] text-[26px] leading-none font-extrabold tracking-[-0.03em] sm:text-[30px]">
+            {badge.name}
+          </span>
+          <span className="mt-2 text-[9.5px] font-semibold tracking-[0.16em] uppercase opacity-75">
+            {badge.sublabel}
+          </span>
+        </motion.div>
+      </div>
+
+      {!isLast && <div aria-hidden="true" className="h-[34svh]" />}
+    </Fragment>
+  )
+}
 
 interface YcKineticWorkSectionProps {
   mobileCaption?: MobileShowcaseCaption
@@ -342,29 +422,15 @@ export function YcKineticWorkSection({
         {/* Spacer so OUR WORK appears completely clear before Card 1 rises from bottom edge */}
         <div aria-hidden="true" className="h-[36svh]" />
 
-        {/* 5 Centered Cards rising one-by-one from the bottom edge & stacking cleanly over OUR WORK.
-            IMPORTANT: Zero margin-bottom on sticky cards (use separate sibling spacers instead)
-            so Cards 1-4 stay pinned dead-center until Card 5 finishes stacking on top! */}
-        {CLIENT_BADGES.map((badge, index) => {
-          const isLast = index === CLIENT_BADGES.length - 1
-          return (
-            <Fragment key={`mobile-${badge.name}`}>
-              <div
-                style={{ zIndex: 20 + index }}
-                className={`sticky ${badge.mobileStickyTopClass} mx-auto flex aspect-[16/11] w-[72vw] max-w-[284px] transform-gpu flex-col items-center justify-center rounded-[20px] px-6 text-center shadow-[0_14px_34px_rgba(17,17,17,0.14)] will-change-transform [backface-visibility:hidden] ${badge.bgClass} ${badge.textClass} ${badge.mobileRotateClass}`}
-              >
-                <span className="font-[family-name:var(--font-display)] text-[26px] leading-none font-extrabold tracking-[-0.03em] sm:text-[30px]">
-                  {badge.name}
-                </span>
-                <span className="mt-2 text-[9.5px] font-semibold tracking-[0.16em] uppercase opacity-75">
-                  {badge.sublabel}
-                </span>
-              </div>
-
-              {!isLast && <div aria-hidden="true" className="h-[34svh]" />}
-            </Fragment>
-          )
-        })}
+        {/* 5 Centered Cards rising one-by-one from the bottom edge with scroll-linked tilt/arc/scale */}
+        {CLIENT_BADGES.map((badge, index) => (
+          <MobileStickyDeckCard
+            key={`mobile-${badge.name}`}
+            badge={badge}
+            index={index}
+            isLast={index === CLIENT_BADGES.length - 1}
+          />
+        ))}
       </div>
     </section>
   )
