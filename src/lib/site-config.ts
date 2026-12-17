@@ -74,6 +74,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Services', href: '/services' },
   { label: 'Our Brands', href: '/brands' },
   { label: 'Company Profile', href: '/company-profile' },

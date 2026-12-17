@@ -1,10 +1,9 @@
 import { motion } from 'motion/react'
+import { Mail, Phone } from 'lucide-react'
 import {
-  BRAND_ASSETS,
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/lib/site-config'
-import { EditorialArrow } from '@/components/common/EditorialArrow'
 
 export function ContactHeroSection() {
   const { connect, leadership, companyLegalName, tagline } = SITE_CONFIG
@@ -12,121 +11,132 @@ export function ContactHeroSection() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="pt-[118px] pb-14 md:pt-[142px] md:pb-20"
+      className="pt-28 pb-12 md:pt-36 md:pb-16"
     >
-      <div className="editorial-container">
-        {/* Top Metadata & 3-Brand Lockup */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ddw-charcoal/12 pb-5">
-          <p className="text-[11px] font-extrabold tracking-[0.34em] text-ddw-charcoal uppercase">
-            {connect.label}
-          </p>
-
-          <div className="flex items-center gap-4">
-            <img
-              src={BRAND_ASSETS.logos.ddwDark}
-              alt="DDW Communication"
-              className="h-8 w-8 object-contain"
-            />
-            <span className="h-4 w-px bg-ddw-charcoal/20" />
-            <img
-              src={BRAND_ASSETS.logos.iddDark}
-              alt="IDD COMM"
-              className="h-7 w-auto object-contain"
-            />
-            <span className="h-4 w-px bg-ddw-charcoal/20" />
-            <img
-              src={BRAND_ASSETS.logos.rmjDark}
-              alt="RMJ REMAJA"
-              className="h-3.5 w-auto object-contain"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Bold Headline & Primary WhatsApp CTA */}
+      <div className="yc-container">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-8 lg:gap-7">
+          {/* Left 5 cols: BigTitle Headline + Direct Pill Cluster */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
           >
-            <p className="text-[11px] font-bold tracking-[0.28em] text-ddw-champagne uppercase">
-              {tagline} — WhatsApp for Business
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-ddw-stone-dark uppercase">
+              {tagline} &middot; WhatsApp for Business
             </p>
 
             <h1
               id="contact-heading"
-              className="mt-3 text-[36px] leading-[1.04] font-extrabold tracking-[-0.02em] text-ddw-charcoal sm:text-[46px] xl:text-[52px]"
+              className="font-[family-name:var(--font-display)] mt-3 text-[48px] leading-[0.94] font-bold tracking-[-0.03em] text-ddw-charcoal sm:text-[68px] lg:text-[86px]"
             >
-              LET&apos;S CONNECT.
+              Let&apos;s Connect.
             </h1>
 
-            <p className="mt-4 text-[18px] leading-[1.35] font-extrabold tracking-[-0.01em] text-ddw-charcoal/85 sm:text-[22px]">
-              {connect.headline}
+            <p className="mt-5 max-w-xl text-[18px] leading-[1.42] text-ddw-stone-dark md:text-[21px]">
+              <strong className="font-bold text-ddw-charcoal">
+                {connect.headline} &mdash;
+              </strong>{' '}
+              Reach our leadership and business development team directly. No
+              lengthy forms, no automated chatbots.
             </p>
 
-            <p className="mt-4 max-w-xl font-[family-name:var(--font-body)] text-[15px] leading-[1.78] text-ddw-stone-dark">
-              {connect.subcopy} Reach our leadership and business development
-              team directly—no lengthy forms, no automated chatbots.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+            <div className="mt-8 flex items-center justify-between gap-2.5 sm:justify-start sm:gap-3">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3.5 bg-ddw-charcoal px-7 py-4 text-[11px] font-extrabold tracking-[0.26em] text-ddw-ivory uppercase transition-colors duration-300 hover:bg-ddw-champagne hover:text-ddw-charcoal"
+                className="yc-pill-btn text-[11px] tracking-[0.14em]! whitespace-nowrap sm:px-6 sm:py-3 sm:text-[12px] sm:tracking-[0.2em]! md:text-[13px]"
               >
+                <span aria-hidden="true" className="yc-arrow-in">
+                  &rarr;
+                </span>
                 <span>{connect.primaryCta}</span>
-                <EditorialArrow className="group-hover:translate-x-1" />
+                <span aria-hidden="true" className="yc-arrow-out">
+                  &rarr;
+                </span>
               </a>
 
-              <a
-                href={`mailto:${SITE_CONFIG.contacts.emailPrimary}`}
-                className="editorial-btn group text-[11px]"
-              >
-                <span>Send Corporate Email</span>
-                <EditorialArrow className="group-hover:translate-x-1" />
-              </a>
+              <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Direct"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E58760] text-ddw-charcoal shadow-xs transition-transform duration-300 hover:scale-108 sm:h-12 sm:w-12"
+                >
+                  <Phone
+                    className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+                    strokeWidth={2.1}
+                  />
+                </a>
+
+                <a
+                  href={`mailto:${SITE_CONFIG.contacts.emailPrimary}`}
+                  aria-label="Send Corporate Email"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#C8CBE6] text-ddw-charcoal shadow-xs transition-transform duration-300 hover:scale-108 sm:h-12 sm:w-12"
+                >
+                  <Mail
+                    className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+                    strokeWidth={2.1}
+                  />
+                </a>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right: Direct Executive Leadership Card (Official Brief 2027 CEO Identity) */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
+          {/* Right 3 cols: Large Editorial Executive Portrait (sharp 0px edges, object-contain) */}
+          <motion.figure
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="-mx-5 bg-ddw-plinth px-6 py-7 sm:px-8 md:-mx-8 lg:col-span-5 lg:mx-0 lg:p-8"
+            transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="group lg:col-span-3 lg:col-start-6 lg:pl-3"
           >
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <div className="h-28 w-24 shrink-0 overflow-hidden bg-ddw-white sm:h-32 sm:w-28">
-                <img
-                  src={leadership.ceo.photo}
-                  alt={leadership.ceo.name}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
+            {/* Clean editorial eyebrow label directly above photo (no pill badge on mobile or desktop) */}
+            <p className="mb-2.5 text-[11px] font-bold tracking-[0.16em] text-ddw-stone-dark uppercase">
+              Executive Contact
+            </p>
 
-              <div>
-                <p className="text-[10px] font-extrabold tracking-[0.3em] text-ddw-champagne uppercase">
-                  Direct Executive Point of Contact
-                </p>
-                <h2 className="mt-2 text-[16px] leading-[1.32] font-extrabold text-ddw-charcoal sm:text-[17px]">
+            <div className="relative w-full max-w-[360px] overflow-hidden">
+              <img
+                src={leadership.ceo.photo}
+                alt={leadership.ceo.name}
+                loading="eager"
+                decoding="async"
+                className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+
+              {/* Mobile bottom-left overlaid caption with soft dark readability gradient */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent lg:hidden"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-left lg:hidden">
+                <h2 className="font-[family-name:var(--font-display)] text-[17px] leading-[1.2] font-bold tracking-[-0.015em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
                   {leadership.ceo.name}
                 </h2>
-                <p className="mt-1 text-[11px] font-bold tracking-[0.18em] text-ddw-stone-dark uppercase">
-                  {leadership.ceo.role}
-                </p>
-                <p className="mt-2 font-[family-name:var(--font-body)] text-[12px] text-ddw-stone-dark">
-                  ({companyLegalName})
+                <p className="mt-1 text-[12px] leading-[1.35] text-ddw-ivory/85">
+                  <strong className="font-semibold text-white">
+                    {leadership.ceo.role}
+                  </strong>{' '}
+                  &mdash; {companyLegalName}
                 </p>
               </div>
             </div>
-          </motion.div>
+
+            {/* Desktop caption below photo */}
+            <figcaption className="mt-4 hidden max-w-[380px] lg:block">
+              <h2 className="font-[family-name:var(--font-display)] text-[20px] leading-[1.2] font-bold tracking-[-0.015em] text-ddw-charcoal">
+                {leadership.ceo.name}
+              </h2>
+              <p className="mt-1 text-[14px] text-ddw-stone-dark">
+                <strong className="font-semibold text-ddw-charcoal">
+                  {leadership.ceo.role}
+                </strong>{' '}
+                &mdash; {companyLegalName}
+              </p>
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
     </section>

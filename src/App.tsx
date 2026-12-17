@@ -4,6 +4,9 @@ import { MainLayout } from '@/components/layout/MainLayout'
 import { DetailLayout } from '@/components/layout/DetailLayout'
 import { HomePage } from '@/pages/HomePage'
 
+const ProjectsPage = lazy(() =>
+  import('@/pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+)
 const ServicesPage = lazy(() =>
   import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
 )
@@ -26,10 +29,10 @@ const ShowcaseDetailPage = lazy(() =>
 
 function PageFallback() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-ddw-ivory">
-      <div className="flex flex-col items-center gap-3">
+    <div className="fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center bg-ddw-ivory">
+      <div className="flex flex-col items-center justify-center gap-3 text-center">
         <span className="h-[2px] w-12 animate-pulse bg-ddw-champagne" />
-        <span className="text-[10px] font-extrabold tracking-[0.34em] text-ddw-stone-dark uppercase">
+        <span className="pl-[0.34em] text-[10px] font-extrabold tracking-[0.34em] text-ddw-stone-dark uppercase">
           Loading
         </span>
       </div>
@@ -43,6 +46,7 @@ export function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/brands" element={<BrandsPage />} />
           <Route path="/company-profile" element={<CompanyProfilePage />} />

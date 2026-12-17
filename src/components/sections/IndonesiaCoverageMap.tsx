@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 
 interface RegionPin {
   id: string
-  code: string
   name: string
   x: number
   y: number
@@ -18,7 +17,6 @@ interface RegionPin {
 const REGION_PINS: RegionPin[] = [
   {
     id: 'jakarta',
-    code: '01',
     name: 'Jakarta',
     x: 28.0,
     y: 78.0,
@@ -27,7 +25,6 @@ const REGION_PINS: RegionPin[] = [
   },
   {
     id: 'java',
-    code: '02',
     name: 'Java',
     x: 36.2,
     y: 86.2,
@@ -36,7 +33,6 @@ const REGION_PINS: RegionPin[] = [
   },
   {
     id: 'bali',
-    code: '03',
     name: 'Bali',
     x: 46.2,
     y: 90.0,
@@ -45,7 +41,6 @@ const REGION_PINS: RegionPin[] = [
   },
   {
     id: 'sumatra',
-    code: '04',
     name: 'Sumatra',
     x: 17.5,
     y: 43.0,
@@ -54,7 +49,6 @@ const REGION_PINS: RegionPin[] = [
   },
   {
     id: 'kalimantan',
-    code: '05',
     name: 'Kalimantan',
     x: 40.5,
     y: 43.0,
@@ -63,7 +57,6 @@ const REGION_PINS: RegionPin[] = [
   },
   {
     id: 'sulawesi',
-    code: '06',
     name: 'Sulawesi',
     x: 57.5,
     y: 51.5,
@@ -83,34 +76,34 @@ export function IndonesiaCoverageMap() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="-mx-5 mt-14 bg-ddw-plinth px-6 py-8 sm:px-9 md:-mx-8 md:mt-16 md:p-12 lg:mx-0"
+      className="mt-14 w-full bg-ddw-plinth/75 py-10 md:mt-20 md:py-16"
     >
+      <div className="yc-container">
       {/* Top Bar */}
-      <div className="flex flex-col justify-between gap-3 border-b border-ddw-charcoal/12 pb-5 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-3 border-b border-ddw-charcoal/10 pb-5 md:flex-row md:items-end">
         <div>
-          <p className="text-[10px] font-extrabold tracking-[0.34em] text-ddw-champagne uppercase">
-            National Footprint — 6 Team Locations &amp; Regions
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-ddw-stone-dark uppercase">
+            6 Team Locations &amp; Regions
           </p>
-          <h3 className="mt-2 text-[20px] font-extrabold tracking-[0.04em] text-ddw-charcoal uppercase sm:text-[24px]">
+          <h2 className="font-[family-name:var(--font-display)] mt-2 text-[28px] leading-[1.02] font-bold tracking-[-0.025em] text-ddw-charcoal sm:text-[36px]">
             Complete Support Across Indonesia
-          </h3>
+          </h2>
         </div>
 
-        <p className="font-[family-name:var(--font-body)] text-[12.5px] text-ddw-stone-dark">
-          Active on-ground execution teams · Select or hover a region pin
+        <p className="text-[14px] text-ddw-stone-dark">
+          Hover or tap a region pin to explore local coverage
         </p>
       </div>
 
-      {/* Interactive Editorial Map Canvas */}
+      {/* Interactive Indonesia Map Canvas */}
       <div className="relative mt-8 w-full overflow-visible py-4 sm:py-6">
-        <div className="relative mx-auto aspect-[1600/640] w-full max-w-[1040px]">
+        <div className="relative mx-auto aspect-[1600/640] w-full max-w-[1060px]">
           <LazyImage
             src={indonesiaMapCharcoal}
             alt="Map of Indonesia showing DDW Communication 6 regional team locations"
             className="h-full w-full object-contain opacity-90 select-none"
           />
 
-          {/* 6 Interactive Regional Pins */}
           {REGION_PINS.map((pin) => {
             const isActive = pin.id === activeId
             const labelPosClass =
@@ -132,7 +125,6 @@ export function IndonesiaCoverageMap() {
                 style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
                 className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
               >
-                {/* Pulse Halo when active */}
                 {isActive && (
                   <span
                     aria-hidden="true"
@@ -140,7 +132,6 @@ export function IndonesiaCoverageMap() {
                   />
                 )}
 
-                {/* Precision Pin Marker */}
                 <span
                   className={cn(
                     'relative flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 sm:h-5 sm:w-5',
@@ -152,14 +143,13 @@ export function IndonesiaCoverageMap() {
                   <span className="h-1.5 w-1.5 rounded-full bg-ddw-ivory" />
                 </span>
 
-                {/* Sharp Editorial Tag */}
                 <span
                   className={cn(
-                    'pointer-events-none absolute hidden whitespace-nowrap px-2 py-0.5 text-[9px] font-extrabold tracking-[0.22em] uppercase transition-colors duration-200 sm:block',
+                    'pointer-events-none absolute hidden rounded-full whitespace-nowrap px-3 py-1 text-[10px] font-bold tracking-[0.08em] uppercase transition-colors duration-200 sm:block',
                     labelPosClass,
                     isActive
                       ? 'bg-ddw-charcoal text-ddw-ivory shadow-sm'
-                      : 'border border-ddw-charcoal/20 bg-ddw-ivory/95 text-ddw-charcoal group-hover:border-ddw-champagne',
+                      : 'border border-ddw-charcoal/15 bg-ddw-white/95 text-ddw-charcoal group-hover:border-ddw-champagne',
                   )}
                 >
                   {pin.name}
@@ -171,16 +161,15 @@ export function IndonesiaCoverageMap() {
       </div>
 
       {/* Active Region Detail Bar */}
-      <div className="mt-4 flex flex-col justify-between gap-2 border-t border-ddw-charcoal/12 pt-5 sm:flex-row sm:items-center">
+      <div className="mt-4 flex flex-col justify-between gap-2 border-t border-ddw-charcoal/10 pt-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
           <MapPin className="h-4 w-4 shrink-0 text-ddw-champagne" />
-          <span className="text-[12px] font-extrabold tracking-[0.22em] text-ddw-charcoal uppercase">
+          <span className="font-[family-name:var(--font-display)] text-[18px] font-bold text-ddw-charcoal">
             {activeRegion.name}
           </span>
         </div>
-        <p className="font-[family-name:var(--font-body)] text-[13px] text-ddw-stone-dark">
-          {activeRegion.scope}
-        </p>
+        <p className="text-[14px] text-ddw-stone-dark">{activeRegion.scope}</p>
+      </div>
       </div>
     </motion.div>
   )

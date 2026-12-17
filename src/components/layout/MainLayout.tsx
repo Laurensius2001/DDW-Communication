@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { Navbar } from '@/components/layout/Navbar'
-import { BackToTopButton } from '@/components/layout/BackToTopButton'
-import { Footer } from '@/components/layout/Footer'
+import { TopUtilityHeader } from '@/components/layout/TopUtilityHeader'
+import { FloatingBottomDock } from '@/components/layout/FloatingBottomDock'
+import { YcFooter } from '@/components/layout/YcFooter'
 
 export function MainLayout() {
   const { pathname } = useLocation()
@@ -12,13 +12,23 @@ export function MainLayout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-ddw-ivory text-ddw-charcoal">
-      <Navbar />
-      <main className="flex-1">
+    <div className="relative flex min-h-screen flex-col bg-ddw-ivory text-ddw-charcoal">
+      {/* Signature fixed 3-2-3 vertical hairline grid */}
+      <div aria-hidden="true" className="yc-hairline-bg">
+        <div className="yc-hairline-left" />
+        <div className="yc-hairline-right" />
+      </div>
+
+      <TopUtilityHeader />
+
+      {/* Sticky page content locks cleanly at viewport bottom so YcFooter glides up over it like a curtain */}
+      <main className="sticky bottom-0 z-10 min-h-[100svh] flex-1">
         <Outlet />
       </main>
-      <BackToTopButton />
-      <Footer />
+
+      <YcFooter />
+
+      <FloatingBottomDock />
     </div>
   )
 }

@@ -1,23 +1,20 @@
 import { motion } from 'motion/react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const VALUE_PILLARS = [
   {
-    index: '01',
     title: 'Less Complexity',
     subtitle: 'Single Point of Accountability',
     description:
       'Eliminate vendor fragmentation across creative agencies, event organizers, booth contractors, and media buyers. One integrated partner aligns every deliverable under a unified timeline.',
   },
   {
-    index: '02',
     title: 'Operational Cohesion',
     subtitle: 'Seamless Cross-Line Execution',
     description:
-      'Strategy, creative direction, digital campaigns, live stage production, and protocol management operate from one coordinated command structure—reducing friction and turnaround time.',
+      'Strategy, creative direction, digital campaigns, live stage production, and protocol management operate from one coordinated command structure — reducing friction and turnaround time.',
   },
   {
-    index: '03',
     title: 'More Impact',
     subtitle: 'Consistent Brand Narrative',
     description:
@@ -47,39 +44,35 @@ export function ProfileIntegratedValue() {
   return (
     <section
       aria-label="The integrated partner advantage"
-      className="py-16 md:py-24"
+      className="w-full bg-ddw-plinth/75 py-14 md:py-20"
     >
-      <div className="editorial-container">
-        <div className="-mx-5 bg-ddw-plinth px-6 py-10 sm:px-10 md:-mx-8 md:px-14 md:py-14 lg:mx-0">
-          {/* Header Row */}
-          <div className="grid grid-cols-1 gap-6 border-b border-ddw-charcoal/12 pb-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
-              <p className="text-[10px] font-extrabold tracking-[0.34em] text-ddw-champagne uppercase">
-                The Advantage — Why One Partner
+      <div className="yc-container">
+        <div>
+          <div className="grid grid-cols-1 gap-6 border-b border-ddw-charcoal/10 pb-10 lg:grid-cols-8 lg:items-end lg:gap-7">
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-ddw-stone-dark uppercase">
+                The Advantage &middot; Why One Partner
               </p>
-              <h2 className="mt-3 text-[28px] leading-[1.08] font-extrabold tracking-[-0.02em] text-ddw-charcoal sm:text-[36px]">
-                LESS COMPLEXITY.
+              <h2 className="font-[family-name:var(--font-display)] mt-3 text-[38px] leading-[0.96] font-bold tracking-[-0.03em] text-ddw-charcoal sm:text-[52px]">
+                Less Complexity.
                 <br />
-                MORE IMPACT.
+                More Impact.
               </h2>
             </div>
 
-            <div className="lg:col-span-6">
-              <p className="font-[family-name:var(--font-body)] text-[14.5px] leading-[1.78] text-ddw-stone-dark">
+            <div className="lg:col-span-3 lg:col-start-6 lg:pl-3">
+              <p className="text-[15px] leading-[1.55] text-ddw-stone-dark md:text-[16px]">
                 With DDW Communication, IDD COMM, and RMJ working as one
-                integrated partner, organizations do not have to juggle multiple
-                disconnected service providers. Focus on what matters most—we
-                take care of the strategy, creative execution, and on-ground
-                delivery.
+                integrated partner, organizations focus on strategic goals while
+                we handle strategy, creative execution, and on-ground delivery.
               </p>
             </div>
           </div>
 
-          {/* 3 Strategic Advantage Columns */}
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
             {VALUE_PILLARS.map((pillar, idx) => (
               <motion.article
-                key={pillar.index}
+                key={pillar.title}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -89,40 +82,41 @@ export function ProfileIntegratedValue() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <h3 className="text-[16px] font-extrabold tracking-[0.06em] text-ddw-charcoal uppercase">
-                  {pillar.title}
-                </h3>
-                <p className="mt-1 text-[11px] font-bold tracking-[0.18em] text-ddw-stone-dark uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-ddw-champagne uppercase">
                   {pillar.subtitle}
                 </p>
-                <p className="mt-3.5 font-[family-name:var(--font-body)] text-[13.5px] leading-[1.74] text-ddw-stone-dark">
+                <h3 className="font-[family-name:var(--font-display)] mt-2 text-[24px] leading-tight font-bold tracking-[-0.02em] text-ddw-charcoal">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-[14.5px] leading-[1.58] text-ddw-stone-dark">
                   {pillar.description}
                 </p>
               </motion.article>
             ))}
           </div>
 
-          {/* Industry Reading References Strip (transparently attributed) */}
-          <div className="mt-10 border-t border-ddw-charcoal/12 pt-6">
-            <p className="text-[10px] font-extrabold tracking-[0.3em] text-ddw-stone-dark uppercase">
+          <div className="mt-12 border-t border-ddw-charcoal/12 pt-6">
+            <p className="text-[11px] font-bold tracking-[0.12em] text-ddw-stone-dark uppercase">
               Industry Context &amp; Research References
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-8 gap-y-2.5">
+            <div className="mt-3 flex flex-col divide-y divide-ddw-charcoal/10 md:flex-row md:flex-wrap md:gap-x-7 md:gap-y-2.5 md:divide-y-0">
               {INDUSTRY_REFERENCES.map((ref) => (
                 <a
                   key={ref.source}
                   href={ref.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-[12px] font-semibold text-ddw-charcoal transition-colors hover:text-ddw-champagne"
+                  className="group flex w-full items-center justify-between gap-4 py-3 text-[13px] font-semibold text-ddw-charcoal transition-colors hover:text-ddw-champagne md:inline-flex md:w-auto md:justify-start md:gap-2 md:py-0"
                 >
-                  <span>
+                  <span className="leading-[1.45]">
                     {ref.source}:{' '}
-                    <span className="font-normal text-ddw-stone-dark group-hover:text-ddw-champagne">
+                    <span className="font-normal text-ddw-stone-dark transition-colors group-hover:text-ddw-charcoal">
                       {ref.title}
                     </span>
                   </span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-60" />
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ddw-charcoal/18 text-ddw-charcoal transition-all duration-300 group-hover:border-ddw-champagne group-hover:bg-ddw-champagne-soft md:h-auto md:w-auto md:border-0 md:bg-transparent md:group-hover:bg-transparent">
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45" />
+                  </span>
                 </a>
               ))}
             </div>

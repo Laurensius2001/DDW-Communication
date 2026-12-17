@@ -311,11 +311,13 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
         title: 'APINDO — Executive Reel (Gita Wirjawan)',
         caption: 'Short-form vertical video production for Asosiasi Pengusaha Indonesia',
         photo: digitalApindoGita,
+        aspect: 'square',
       },
       {
         title: 'APINDO — Official Channel Packaging',
         caption: 'Asosiasi Pengusaha Indonesia YouTube & social media outro branding',
         photo: digitalApindoChannel,
+        aspect: 'square',
       },
       {
         title: 'Suzuki Finance Virtual Launching',
@@ -408,24 +410,18 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     brand: 'DDW · IDD',
     pillar: 'BTL',
     year: '2021–2024',
-    coverPhoto: eventTedxYouth,
-    coverAlt: 'TEDxYouth and national event activation portfolio by DDW Communication',
+    coverPhoto: BRAND_ASSETS.photos.jobfair,
+    coverAlt: 'National Job Fair 2024 at Jakarta Convention Center executed by DDW Communication',
     summary:
       'End-to-end event management across offline, hybrid, and virtual formats—spanning national summits, corporate excellence awards, institutional festivals, and youth forums.',
     highlights: [
-      'TEDxYouth @ SPH — Youth inspiration conference & multi-camera stage production',
+      'National Job Fair 2024 JCC — Full-scale floor activation & crowd management',
       'Pegadaian Excellence Award 2021 — Full 3D virtual/hybrid stage & event branding',
       'BTN Asset Sales Festival — Digital property festival & live webinar execution',
-      '50th HIPMI National Summit & Munas L. Japnas — High-protocol national conventions',
+      'TEDxYouth @ SPH & 50th HIPMI National Summit — Youth forums & high-protocol conventions',
     ],
     layout: 'gallery',
     gallery: [
-      {
-        title: 'TEDxYouth @ SPH',
-        caption: 'Large-scale youth inspiration event & full floor activation',
-        photo: eventTedxYouth,
-        aspect: 'wide',
-      },
       {
         title: 'BTN Asset Sales Festival',
         caption: 'Hybrid festival identity & livestream broadcast packaging',
@@ -461,6 +457,13 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
         title: '50th HIPMI National Summit Keynote',
         caption: 'Presidential & ministerial protocol stage execution',
         photo: eventHipmiKeynote,
+        aspect: 'wide',
+      },
+      {
+        title: 'TEDxYouth @ SPH',
+        caption: 'Large-scale youth inspiration event & full floor activation',
+        photo: eventTedxYouth,
+        aspect: 'wide',
       },
     ],
     whatsappPrompt:
@@ -633,7 +636,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     brand: 'DDW · IDD · RMJ',
     pillar: 'NETWORK',
     year: 'JAKARTA',
-    coverPhoto: BRAND_ASSETS.photos.jobfair,
+    coverPhoto: BRAND_ASSETS.photos.fintechSummit,
     coverAlt: 'DDW Communication, IDD COMM, and RMJ as members of Backstagers Indonesia',
     summary:
       'DDW Communication, IDD COMM, and RMJ (REMAJA) are proud members of Backstagers—Indonesia’s largest Event Services Company (ESCO) organization dedicated to raising professional standards across the nation’s event landscape.',

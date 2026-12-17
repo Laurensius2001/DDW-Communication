@@ -4,11 +4,9 @@ import {
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/lib/site-config'
-import { EditorialArrow } from '@/components/common/EditorialArrow'
 
 const BRAND_DESKS = [
   {
-    code: '01',
     name: 'DDW Communication',
     focus: 'Integrated Group Mandates · ATL / TTL / BTL',
     description:
@@ -19,7 +17,6 @@ const BRAND_DESKS = [
       'Hello DDW Communication group, we would like to discuss an integrated ATL/TTL/BTL project.',
   },
   {
-    code: '02',
     name: 'IDD COMM',
     focus: 'Digital Strategy & Corporate Event Activation',
     description:
@@ -30,7 +27,6 @@ const BRAND_DESKS = [
       'Hello IDD COMM team, we would like to discuss digital strategy or corporate event activation.',
   },
   {
-    code: '03',
     name: 'RMJ — REMAJA',
     focus: 'Youth Markets · Pop Culture · Brand Experience',
     description:
@@ -48,22 +44,22 @@ export function ContactBrandDesk() {
   return (
     <section
       aria-label="Direct WhatsApp conversation desk by brand"
-      className="pt-12 pb-20 md:pt-16 md:pb-28"
+      className="border-t border-ddw-charcoal/10 pt-14 pb-20 md:pt-20 md:pb-28"
     >
-      <div className="editorial-container">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ddw-charcoal/12 pb-4">
-          <h2 className="text-[12px] font-extrabold tracking-[0.34em] text-ddw-charcoal uppercase">
-            Start a Conversation by Brand Unit
+      <div className="yc-container">
+        <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-display)] text-[30px] leading-none font-bold tracking-[-0.025em] text-ddw-charcoal md:text-[42px]">
+            Conversation Desk by Brand
           </h2>
-          <span className="text-[10px] font-bold tracking-[0.26em] text-ddw-champagne uppercase">
+          <span className="text-[11px] font-semibold tracking-[0.14em] text-ddw-champagne uppercase">
             Instant WhatsApp Routing
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 border-t border-ddw-charcoal/12 pt-10 md:grid-cols-3 lg:gap-10">
           {BRAND_DESKS.map((desk, idx) => (
             <motion.article
-              key={desk.code}
+              key={desk.name}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -72,7 +68,7 @@ export function ContactBrandDesk() {
                 delay: idx * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col justify-between border border-ddw-charcoal/12 bg-ddw-ivory p-7 transition-colors duration-300 hover:border-ddw-champagne hover:bg-ddw-plinth/50"
+              className="flex flex-col justify-between"
             >
               <div>
                 <div className="mb-6 flex h-11 items-center">
@@ -83,39 +79,44 @@ export function ContactBrandDesk() {
                   />
                 </div>
 
-                <h3 className="text-[15px] font-extrabold tracking-[0.08em] text-ddw-charcoal uppercase">
+                <h3 className="font-[family-name:var(--font-display)] text-[24px] font-bold tracking-[-0.015em] text-ddw-charcoal">
                   {desk.name}
                 </h3>
-                <p className="mt-1 text-[10.5px] font-bold tracking-[0.18em] text-ddw-champagne uppercase">
+                <p className="mt-1 text-[12px] font-semibold text-ddw-champagne">
                   {desk.focus}
                 </p>
-                <p className="mt-3.5 font-[family-name:var(--font-body)] text-[13.5px] leading-[1.72] text-ddw-stone-dark">
+                <p className="mt-3.5 text-[14.5px] leading-[1.55] text-ddw-stone-dark">
                   {desk.description}
                 </p>
               </div>
 
-              <div className="mt-7 border-t border-ddw-charcoal/12 pt-5">
+              <div className="mt-7 pt-2">
                 <a
                   href={buildWhatsAppUrl(desk.message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn group text-[11px]"
+                  className="yc-pill-btn px-5 py-2 text-[12px]"
                 >
+                  <span aria-hidden="true" className="yc-arrow-in">
+                    &rarr;
+                  </span>
                   <span>WhatsApp {desk.name.split(' ')[0]}</span>
-                  <EditorialArrow className="group-hover:translate-x-1" />
+                  <span aria-hidden="true" className="yc-arrow-out">
+                    &rarr;
+                  </span>
                 </a>
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* Regional Team Presence Footer Strip */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-ddw-charcoal/12 pt-7 md:flex-row md:items-center">
-          <p className="text-[10px] font-extrabold tracking-[0.3em] text-ddw-stone-dark uppercase">
-            Regional Team Coverage — Indonesia
+        {/* Clean Hairline Regional Presence Strip (no bulky beige box or pill spam) */}
+        <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-ddw-charcoal/12 pt-7 md:flex-row md:items-center">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-ddw-stone-dark uppercase">
+            Regional Team Coverage &mdash; Indonesia
           </p>
-          <p className="text-[11px] font-extrabold tracking-[0.22em] text-ddw-charcoal uppercase">
-            {whoWeAre.regions.join(' · ')}
+          <p className="text-[13px] font-semibold tracking-[0.06em] text-ddw-charcoal">
+            {whoWeAre.regions.join('  ·  ')}
           </p>
         </div>
       </div>

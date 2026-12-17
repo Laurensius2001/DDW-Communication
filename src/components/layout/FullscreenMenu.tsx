@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { X } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import {
   BRAND_ASSETS,
   NAV_ITEMS,
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/lib/site-config'
-import { EditorialArrow } from '@/components/common/EditorialArrow'
+import { cn } from '@/lib/utils'
 
 interface FullscreenMenuProps {
   isOpen: boolean
@@ -16,6 +16,8 @@ interface FullscreenMenuProps {
 }
 
 export function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps) {
+  const { pathname } = useLocation()
+
   useEffect(() => {
     if (!isOpen) return
 
@@ -25,11 +27,12 @@ export function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps) {
       }
     }
 
+    const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen, onClose])
@@ -38,131 +41,178 @@ export function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps) {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation menu"
-          initial={{ opacity: 0 }}
+          key="fullscreen-menu-shell"
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--ddw-overlay)] pb-8 backdrop-blur-sm md:pb-10"
+          exit={{ opacity: 1 }}
+          transition={{ duration: 0.42 }}
+          className="fixed inset-0 z-50"
         >
-          {/* Top bar inside overlay — aligned identically with full-width Navbar */}
-          <div className="flex h-[84px] w-full shrink-0 items-center justify-between px-5 md:h-[100px] md:px-8 lg:px-12">
-            <Link
-              to="/"
-              onClick={onClose}
-              className="flex items-center gap-2.5 sm:gap-3.5"
-            >
-              <img
-                src={BRAND_ASSETS.logos.ddwDark}
-                alt="DDW Communication"
-                className="h-9 w-9 object-contain sm:h-10 sm:w-10 md:h-11 md:w-11"
-              />
-              <div className="flex flex-col">
-                <span className="whitespace-nowrap text-[10.5px] font-extrabold tracking-[0.16em] text-ddw-charcoal uppercase sm:text-[12px] sm:tracking-[0.26em] md:text-[13px]">
-                  {SITE_CONFIG.brandName}
-                </span>
-                <span className="hidden text-[9px] font-semibold tracking-[0.22em] text-ddw-stone-dark uppercase sm:block">
-                  {SITE_CONFIG.companyLegalName}
-                </span>
-              </div>
-            </Link>
+          {/* Soft translucent dim backdrop */}
+          <motion.div
+            aria-hidden="true"
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 bg-ddw-charcoal/25 backdrop-blur-[2px]"
+          />
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="group flex h-11 w-11 cursor-pointer items-center justify-center border border-ddw-charcoal/20 text-ddw-charcoal transition-colors duration-200 hover:border-ddw-charcoal hover:bg-ddw-charcoal hover:text-ddw-ivory"
-            >
-              <X className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" />
-            </button>
-          </div>
-
-          {/* Center stacked links matching CSSDA fullscreen overlay aesthetic */}
-          <nav
-            aria-label="Fullscreen navigation"
-            className="mx-auto my-auto flex w-full max-w-md flex-col items-start gap-5 px-6 py-6 sm:gap-6"
+          {/* Smooth Fullscreen Sheet: rises cleanly from bottom on open, glides smoothly down from top on close */}
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation menu"
+            initial={{ y: '100%' }}
+            animate={{
+              y: '0%',
+              transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+            }}
+            exit={{
+              y: '100%',
+              transition: { duration: 0.38, ease: [0.32, 0, 0.2, 1] },
+            }}
+            className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[var(--ddw-overlay)] pb-24 shadow-[0_-16px_48px_rgba(17,17,17,0.18)] backdrop-blur-md will-change-transform md:pb-10"
           >
-            <p className="text-[9px] font-bold tracking-[0.34em] text-ddw-stone-dark uppercase sm:text-[10px] sm:tracking-[0.38em]">
-              Navigation
-            </p>
-            <ul className="flex flex-col items-start gap-4 sm:gap-5">
-              {NAV_ITEMS.map((item, idx) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{
-                    duration: 0.32,
-                    delay: 0.04 * idx,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <Link
-                    to={item.href}
-                    onClick={onClose}
-                    className="editorial-menu-link text-[13px] tracking-[0.28em] sm:text-[18px] sm:tracking-[0.38em]"
-                  >
-                    {item.label}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.24 }}
-              className="mt-4 border-t border-ddw-charcoal/15 pt-5 sm:mt-6 sm:pt-6"
-            >
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
+            {/* Top bar aligned with yc-container */}
+            <div className="yc-container flex h-[76px] shrink-0 items-center justify-between md:h-[84px]">
+              <Link
+                to="/"
                 onClick={onClose}
-                className="editorial-btn text-[10px] tracking-[0.26em] sm:text-[12px] sm:tracking-[0.34em]"
+                className="flex items-center gap-2.5"
               >
-                <span>Let&apos;s Talk on WhatsApp</span>
-                <EditorialArrow />
-              </a>
-            </motion.div>
-          </nav>
-
-          {/* Bottom brand & direct contact metadata */}
-          <div className="flex w-full flex-col gap-3 border-t border-ddw-charcoal/12 px-5 pt-6 text-[11px] text-ddw-stone-dark sm:flex-row sm:items-center sm:justify-between md:px-8 lg:px-12">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold tracking-[0.2em] uppercase">
-              <span className="text-ddw-charcoal">DDW</span>
-              <span>IDD COMM</span>
-              <span>RMJ</span>
+                <img
+                  src={BRAND_ASSETS.logos.ddwDark}
+                  alt="DDW Communication"
+                  className="h-9 w-9 object-contain"
+                />
+                <div className="flex flex-col">
+                  <span className="whitespace-nowrap text-[13px] font-extrabold tracking-[-0.02em] text-ddw-charcoal uppercase">
+                    DDW COMM
+                    <sup className="ml-0.5 text-[8px] font-bold text-ddw-champagne">
+                      ™
+                    </sup>
+                  </span>
+                  <span className="text-[9px] font-semibold tracking-[0.14em] text-ddw-stone-dark uppercase">
+                    {SITE_CONFIG.companyLegalName}
+                  </span>
+                </div>
+              </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-medium tracking-[0.06em]">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-ddw-charcoal"
+            {/* Center stacked links in condensed Inter Tight */}
+            <nav
+              aria-label="Fullscreen navigation"
+              className="yc-container my-auto flex flex-col items-start gap-5 py-4"
+            >
+              <p className="text-[10px] font-bold tracking-[0.26em] text-ddw-stone-dark uppercase">
+                Navigation
+              </p>
+              <ul className="flex flex-col items-start gap-3">
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive =
+                    item.href === '/projects'
+                      ? pathname === '/projects' ||
+                        pathname.startsWith('/showcase/')
+                      : pathname === item.href
+
+                  return (
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{
+                        duration: 0.34,
+                        delay: 0.06 + idx * 0.035,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <Link
+                        to={item.href}
+                        onClick={onClose}
+                        className={cn(
+                          'group font-[family-name:var(--font-display)] inline-flex items-center gap-3 text-[26px] leading-[1.08] font-bold tracking-[-0.02em] uppercase transition-colors duration-200 sm:text-[34px]',
+                          isActive
+                            ? 'text-ddw-champagne'
+                            : 'text-ddw-charcoal hover:text-ddw-champagne',
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className={cn(
+                            'h-5 w-5 shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-6 sm:w-6',
+                            isActive
+                              ? 'text-ddw-champagne opacity-100 group-hover:translate-x-1.5 group-hover:-translate-y-0.5 group-hover:-rotate-45'
+                              : 'text-ddw-stone/60 opacity-65 group-hover:translate-x-1.5 group-hover:-translate-y-0.5 group-hover:-rotate-45 group-hover:text-ddw-champagne group-hover:opacity-100',
+                          )}
+                        />
+                      </Link>
+                    </motion.li>
+                  )
+                })}
+              </ul>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.36, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 border-t border-ddw-charcoal/12 pt-5"
               >
-                {SITE_CONFIG.contacts.whatsappPrimaryDisplay}
-              </a>
-              <a
-                href={`mailto:${SITE_CONFIG.contacts.emailPrimary}`}
-                className="transition-colors hover:text-ddw-charcoal"
-              >
-                {SITE_CONFIG.contacts.emailPrimary}
-              </a>
-              <a
-                href={SITE_CONFIG.contacts.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-ddw-charcoal"
-              >
-                {SITE_CONFIG.contacts.instagramHandle}
-              </a>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className="yc-pill-btn text-[12px]"
+                >
+                  <span aria-hidden="true" className="yc-arrow-in">
+                    &rarr;
+                  </span>
+                  <span>WhatsApp Us</span>
+                  <span aria-hidden="true" className="yc-arrow-out">
+                    &rarr;
+                  </span>
+                </a>
+              </motion.div>
+            </nav>
+
+            {/* Bottom brand & direct contact metadata (spaced cleanly above bottom X button) */}
+            <div className="yc-container flex flex-col gap-3 border-t border-ddw-charcoal/12 pt-4 text-[11px] text-ddw-stone-dark sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold tracking-[0.14em] uppercase">
+                <span className="text-ddw-charcoal">DDW</span>
+                <span>IDD COMM</span>
+                <span>RMJ</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-medium">
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-ddw-charcoal"
+                >
+                  {SITE_CONFIG.contacts.whatsappPrimaryDisplay}
+                </a>
+                <a
+                  href={`mailto:${SITE_CONFIG.contacts.emailPrimary}`}
+                  className="transition-colors hover:text-ddw-charcoal"
+                >
+                  {SITE_CONFIG.contacts.emailPrimary}
+                </a>
+                <a
+                  href={SITE_CONFIG.contacts.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-ddw-charcoal"
+                >
+                  {SITE_CONFIG.contacts.instagramHandle}
+                </a>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

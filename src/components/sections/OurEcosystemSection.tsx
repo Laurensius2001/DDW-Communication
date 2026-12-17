@@ -4,8 +4,6 @@ import {
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/lib/site-config'
-import { SectionHeader } from '@/components/common/SectionHeader'
-import { EditorialArrow } from '@/components/common/EditorialArrow'
 import { EcosystemBrandCard } from '@/components/sections/EcosystemBrandCard'
 
 export function OurEcosystemSection() {
@@ -14,56 +12,77 @@ export function OurEcosystemSection() {
   return (
     <section
       id="brands"
-      aria-label="Our ecosystem"
-      className="py-16 md:py-24"
+      aria-labelledby="brands-heading"
+      className="pt-28 pb-20 md:pt-36 md:pb-28"
     >
-      <div className="editorial-container">
-        <SectionHeader
-          index={ecosystem.index}
-          label={ecosystem.label}
-          headline={ecosystem.headline}
-          description={ecosystem.groupLead}
-          meta="DDW · IDD COMM · RMJ"
-        />
+      <div className="yc-container">
+        {/* BigTitle Header aligned to 8-col 3-2-3 grid */}
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-8 lg:gap-7">
+          <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-ddw-stone-dark uppercase">
+              DDW &middot; IDD COMM &middot; RMJ
+            </p>
+            <h1
+              id="brands-heading"
+              className="font-[family-name:var(--font-display)] mt-3 text-[46px] leading-[0.94] font-bold tracking-[-0.03em] text-ddw-charcoal sm:text-[66px] lg:text-[84px]"
+            >
+              Our Ecosystem
+            </h1>
+          </motion.div>
 
-        {/* Parent Group Identity Recessed Plinth (DDW Communication as unifying holding group) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.68, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-3 lg:col-start-6 lg:pl-3"
+          >
+            <p className="text-[16px] leading-[1.5] text-ddw-stone-dark md:text-[18px]">
+              {ecosystem.groupLead}
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Parent Group Identity Clean Hairline Band (zero bulky beige box) */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="-mx-5 mb-14 bg-ddw-plinth px-6 py-8 sm:px-9 md:-mx-8 md:mb-16 md:px-12 md:py-10 lg:mx-0"
+          className="mt-14 border-y border-ddw-charcoal/12 py-10 md:mt-16 md:py-12"
         >
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left: DDW Circular Monogram & Holding Group Role */}
-            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:col-span-7">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-8 lg:gap-7">
+            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center lg:col-span-5">
               <img
                 src={BRAND_ASSETS.logos.ddwDark}
                 alt="DDW Communication Parent Group Logo"
                 className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
               />
               <div>
-                <p className="text-[10px] font-extrabold tracking-[0.34em] text-ddw-champagne uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-ddw-champagne uppercase">
                   Parent Group Identity
                 </p>
-                <h3 className="mt-1.5 text-[20px] font-extrabold tracking-[0.06em] text-ddw-charcoal uppercase sm:text-[22px]">
+                <h2 className="font-[family-name:var(--font-display)] mt-1.5 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ddw-charcoal md:text-[34px]">
                   DDW Communication
-                </h3>
-                <p className="mt-2 max-w-xl font-[family-name:var(--font-body)] text-[13.5px] leading-[1.7] text-ddw-stone-dark">
-                  Creative &amp; strategic execution at the core—uniting
+                </h2>
+                <p className="mt-2 max-w-xl text-[15px] leading-[1.55] text-ddw-stone-dark">
+                  Creative &amp; strategic execution at the core &mdash; uniting
                   enterprise rigor, digital innovation, and contemporary culture
                   under PT Diansyah Dinamika Wiryamanta.
                 </p>
               </div>
             </div>
 
-            {/* Right: Group Pillars & Direct Holding CTA */}
-            <div className="flex flex-col items-start justify-between gap-5 border-t border-ddw-charcoal/12 pt-6 lg:col-span-5 lg:items-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-              <div className="text-left lg:text-right">
-                <p className="text-[10px] font-extrabold tracking-[0.3em] text-ddw-charcoal uppercase">
-                  Innovation · Relevance · Results
+            <div className="flex flex-col items-start gap-4 lg:col-span-3 lg:col-start-6 lg:pl-3">
+              <div>
+                <p className="text-[12px] font-bold tracking-[0.12em] text-ddw-charcoal uppercase">
+                  Innovation &middot; Relevance &middot; Results
                 </p>
-                <p className="mt-1 font-[family-name:var(--font-body)] text-[12px] italic text-ddw-stone-dark">
+                <p className="mt-1 text-[14px] italic text-ddw-stone-dark">
                   Where creative vision meets strategic execution.
                 </p>
               </div>
@@ -74,17 +93,22 @@ export function OurEcosystemSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-btn group text-[11px]"
+                className="yc-pill-btn px-5 py-2.5 text-[12px]"
               >
+                <span aria-hidden="true" className="yc-arrow-in">
+                  &rarr;
+                </span>
                 <span>Talk to Group Team</span>
-                <EditorialArrow className="group-hover:translate-x-1" />
+                <span aria-hidden="true" className="yc-arrow-out">
+                  &rarr;
+                </span>
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Proportional 2-Column Side-by-Side Showcase: IDD COMM & RMJ */}
-        <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-2 lg:gap-x-16">
+        {/* Side-by-Side Subsidiary Showcase: IDD COMM & RMJ */}
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-7">
           {ecosystem.subsidiaries.map((brand, idx) => (
             <EcosystemBrandCard key={brand.id} brand={brand} index={idx} />
           ))}

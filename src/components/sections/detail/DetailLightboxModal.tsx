@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import type { ShowcaseMediaItem } from '@/lib/showcase-data'
 
 interface DetailLightboxModalProps {
@@ -40,8 +41,13 @@ export function DetailLightboxModal({
       }
     }
 
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
   }, [activeIndex, totalFrames, onClose, onChangeIndex])
 
   if (activeIndex === null || !frames[activeIndex]) {
@@ -50,7 +56,7 @@ export function DetailLightboxModal({
 
   const currentFrame = frames[activeIndex]
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -67,7 +73,7 @@ export function DetailLightboxModal({
           stepLightbox(diffX > 0 ? 1 : -1)
         }
       }}
-      className="fixed inset-0 z-50 flex select-none flex-col justify-between bg-ddw-charcoal/95 p-4 text-ddw-ivory backdrop-blur-md sm:p-8"
+      className="fixed inset-0 z-[90] flex select-none flex-col justify-between bg-ddw-charcoal/96 p-4 text-ddw-ivory backdrop-blur-md sm:p-8"
     >
       {/* Top Bar */}
       <div
@@ -169,6 +175,7 @@ export function DetailLightboxModal({
           ))}
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   )
 }

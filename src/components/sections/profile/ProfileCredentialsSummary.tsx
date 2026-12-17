@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
 import { BRAND_ASSETS, SITE_CONFIG } from '@/lib/site-config'
 import { SHOWCASE_ITEMS } from '@/lib/showcase-data'
-import { EditorialArrow } from '@/components/common/EditorialArrow'
 
 export function ProfileCredentialsSummary() {
   const {
@@ -45,112 +45,113 @@ export function ProfileCredentialsSummary() {
   return (
     <section
       aria-label="Corporate factsheet and interactive deck index"
-      className="py-12 md:py-20"
+      className="border-t border-ddw-charcoal/10 py-14 md:py-20"
     >
-      <div className="editorial-container">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Structured Corporate Factsheet */}
-          <div className="lg:col-span-6">
-            <div className="mb-6 flex items-center justify-between border-b border-ddw-charcoal/12 pb-4">
-              <h2 className="text-[12px] font-extrabold tracking-[0.34em] text-ddw-charcoal uppercase">
+      <div className="yc-container">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-8 lg:gap-7">
+          {/* Left 4 cols: Verified Corporate Factsheet */}
+          <div className="lg:col-span-4">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="font-[family-name:var(--font-display)] text-[30px] leading-none font-bold tracking-[-0.025em] text-ddw-charcoal md:text-[38px]">
                 Corporate Factsheet
               </h2>
-              <span className="text-[10px] font-bold tracking-[0.24em] text-ddw-champagne uppercase">
+              <span className="text-[11px] font-semibold tracking-[0.14em] text-ddw-champagne uppercase">
                 Verified Data
               </span>
             </div>
 
-            <dl className="divide-y divide-ddw-charcoal/12 border-b border-ddw-charcoal/12">
+            <dl className="divide-y divide-ddw-charcoal/12 border-y border-ddw-charcoal/12">
               {factsheet.map((row) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4"
+                  className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4"
                 >
-                  <dt className="text-[10px] font-extrabold tracking-[0.22em] text-ddw-stone-dark uppercase sm:col-span-5 sm:pt-0.5">
+                  <dt className="text-[11px] font-bold tracking-[0.1em] text-ddw-stone-dark uppercase sm:col-span-5 sm:pt-0.5">
                     {row.label}
                   </dt>
-                  <dd className="font-[family-name:var(--font-body)] text-[13.5px] leading-[1.6] font-semibold text-ddw-charcoal sm:col-span-7">
+                  <dd className="text-[14px] leading-[1.5] font-semibold text-ddw-charcoal sm:col-span-7">
                     {row.value}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            {/* Official Badges & Association Strip */}
-            <div className="mt-8 flex flex-wrap items-center gap-7">
-              <img
-                src={BRAND_ASSETS.logos.backstagersDark}
-                alt="Backstagers Indonesia"
-                className="h-9 w-auto object-contain opacity-90"
-              />
-              <span className="h-6 w-px bg-ddw-charcoal/15" />
-              <img
-                src={BRAND_ASSETS.awards.apea}
-                alt="APEA Award"
-                className="h-9 w-auto object-contain"
-              />
-              <img
-                src={BRAND_ASSETS.awards.aces}
-                alt="ACES Awards"
-                className="h-10 w-auto object-contain"
-              />
-              <img
-                src={BRAND_ASSETS.awards.bid}
-                alt="BID Award London"
-                className="h-6 w-auto object-contain"
-              />
-            </div>
+            {/* Official Badges & Selected Partners (borderless, no pill spam) */}
+            <div className="mt-8 pt-2">
+              <div className="flex flex-wrap items-center gap-6">
+                <img
+                  src={BRAND_ASSETS.logos.backstagersDark}
+                  alt="Backstagers Indonesia"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-8 w-auto object-contain opacity-90"
+                />
+                <span className="h-5 w-px bg-ddw-charcoal/15" />
+                <img
+                  src={BRAND_ASSETS.awards.apea}
+                  alt="APEA Award"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-8 w-auto object-contain"
+                />
+                <img
+                  src={BRAND_ASSETS.awards.aces}
+                  alt="ACES Awards"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-9 w-auto object-contain"
+                />
+                <img
+                  src={BRAND_ASSETS.awards.bid}
+                  alt="BID Award London"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-5 w-auto object-contain"
+                />
+              </div>
 
-            {/* Selected Partners List */}
-            <div className="mt-8 border-t border-ddw-charcoal/12 pt-5">
-              <p className="text-[10px] font-extrabold tracking-[0.28em] text-ddw-stone-dark uppercase">
-                Selected Clients &amp; Institutions
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-bold tracking-[0.16em] text-ddw-charcoal uppercase">
-                {achievements.selectedPartners.map((partner) => (
-                  <span key={partner}>{partner}</span>
-                ))}
+              <div className="mt-7 border-t border-ddw-charcoal/12 pt-5">
+                <p className="text-[11px] font-bold tracking-[0.12em] text-ddw-stone-dark uppercase">
+                  Selected Clients &amp; Institutions
+                </p>
+                <p className="mt-2.5 text-[13px] leading-[1.7] font-semibold text-ddw-charcoal">
+                  {achievements.selectedPartners.join('  ·  ')}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Interactive Table of Contents linking to all 9 Showcase Detail Pages */}
-          <div className="lg:col-span-6">
-            <div className="mb-6 flex items-center justify-between border-b border-ddw-charcoal/12 pb-4">
-              <h2 className="text-[12px] font-extrabold tracking-[0.34em] text-ddw-charcoal uppercase">
-                Inside the Deck — Browse Chapters
-              </h2>
-              <span className="text-[10px] font-bold tracking-[0.24em] text-ddw-stone-dark uppercase">
-                9 Interactive Chapters
-              </span>
-            </div>
+          {/* Right 4 cols: Interactive Chapter Index linking to all 9 Showcase Detail Pages */}
+          <div className="lg:col-span-4">
+            <h2 className="font-[family-name:var(--font-display)] mb-6 text-[30px] leading-none font-bold tracking-[-0.025em] text-ddw-charcoal md:text-[38px]">
+              Browse Chapters
+            </h2>
 
-            <ul className="divide-y divide-ddw-charcoal/12 border-b border-ddw-charcoal/12">
+            <ul className="divide-y divide-ddw-charcoal/12 border-y border-ddw-charcoal/12">
               {SHOWCASE_ITEMS.map((item, idx) => (
                 <motion.li
                   key={item.slug}
-                  initial={{ opacity: 0, x: 10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.03 }}
                 >
                   <Link
                     to={`/showcase/${item.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-ddw-plinth/60 hover:px-3"
+                    className="group flex items-center justify-between gap-4 py-4 transition-colors hover:pl-2"
                   >
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold tracking-[0.24em] text-ddw-champagne uppercase">
-                        {item.chapter}
-                      </p>
-                      <p className="mt-0.5 text-[14px] font-extrabold tracking-[0.06em] text-ddw-charcoal uppercase">
+                      <p className="font-[family-name:var(--font-display)] text-[19px] leading-tight font-bold text-ddw-charcoal transition-colors group-hover:text-ddw-champagne">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 truncate font-[family-name:var(--font-body)] text-[12px] text-ddw-stone-dark">
-                        {item.category} · {item.brand}
+                      <p className="mt-1 truncate text-[13px] text-ddw-stone-dark">
+                        {item.category} &middot; {item.brand}
                       </p>
                     </div>
 
-                    <EditorialArrow className="shrink-0 text-ddw-charcoal/60 group-hover:translate-x-1 group-hover:text-ddw-charcoal" />
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ddw-charcoal/20 text-ddw-charcoal transition-colors duration-300 group-hover:border-ddw-charcoal group-hover:bg-ddw-charcoal group-hover:text-ddw-ivory">
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45" />
+                    </span>
                   </Link>
                 </motion.li>
               ))}
