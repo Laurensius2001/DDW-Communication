@@ -1,5 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { BootPreloaderController } from '@/components/common/BootPreloaderController'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { DetailLayout } from '@/components/layout/DetailLayout'
 import { HomePage } from '@/pages/HomePage'
@@ -29,12 +31,33 @@ const ShowcaseDetailPage = lazy(() =>
 
 function PageFallback() {
   return (
-    <div className="fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center bg-ddw-ivory">
-      <div className="flex flex-col items-center justify-center gap-3 text-center">
-        <span className="h-[2px] w-12 animate-pulse bg-ddw-champagne" />
-        <span className="pl-[0.34em] text-[10px] font-extrabold tracking-[0.34em] text-ddw-stone-dark uppercase">
-          Loading
-        </span>
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading page"
+      className="fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center bg-ddw-ivory"
+    >
+      <div className="ddw-boot-inner">
+        <div className="ddw-boot-label">
+          <span>Loading</span>
+          <span className="ddw-boot-dots" aria-hidden="true">
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+          </span>
+        </div>
+        <div className="ddw-boot-track" aria-hidden="true">
+          <motion.div
+            initial={{ scaleX: 0.08 }}
+            animate={{ scaleX: [0.08, 0.72, 0.92] }}
+            transition={{
+              duration: 1.4,
+              times: [0, 0.65, 1],
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="h-full w-full origin-left rounded-full bg-ddw-charcoal"
+          />
+        </div>
       </div>
     </div>
   )
@@ -43,6 +66,7 @@ function PageFallback() {
 export function App() {
   return (
     <Suspense fallback={<PageFallback />}>
+      <BootPreloaderController />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />

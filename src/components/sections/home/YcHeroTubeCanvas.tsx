@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { motion } from 'motion/react'
+import { useBootReady } from '@/hooks/useBootReady'
 
 interface Vec2 {
   x: number
@@ -338,8 +340,11 @@ function easeFlow(t: number): number {
 
 export function YcHeroTubeCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const bootReady = useBootReady()
 
   useEffect(() => {
+    if (!bootReady) return
+
     const canvas = canvasRef.current
     if (!canvas) return
     const rawCtx = canvas.getContext('2d')
@@ -406,7 +411,7 @@ export function YcHeroTubeCanvas() {
     const PAUSE_GAP = 0.2
     const CYCLE_DURATION = TRAVEL_DURATION + PAUSE_GAP
     const TUBE_LENGTH = 0.68
-    const INITIAL_OFFSET_SECONDS = 1.15
+    const INITIAL_OFFSET_SECONDS = 0.72
 
     function renderFrame(now: number) {
       rafId = 0
@@ -571,12 +576,15 @@ export function YcHeroTubeCanvas() {
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointerMove)
     }
-  }, [])
+  }, [bootReady])
 
   return (
-    <canvas
+    <motion.canvas
       ref={canvasRef}
       aria-hidden="true"
+      initial={{ opacity: 0 }}
+      animate={bootReady ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none absolute top-0 left-0 z-[5] h-[116%] w-full select-none [mask-image:linear-gradient(to_bottom,black_0%,black_86%,transparent_100%)] lg:h-[135%] lg:[mask-image:linear-gradient(to_bottom,black_0%,black_90%,transparent_100%)]"
     />
   )

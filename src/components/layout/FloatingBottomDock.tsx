@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { FullscreenMenu } from '@/components/layout/FullscreenMenu'
+import { useBootReady } from '@/hooks/useBootReady'
 import { cn } from '@/lib/utils'
 
 const DOCK_ITEMS = [
@@ -17,6 +18,7 @@ export function FloatingBottomDock() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [hoveredHref, setHoveredHref] = useState<string | null>(null)
   const { pathname } = useLocation()
+  const bootReady = useBootReady()
 
   const activeHref =
     DOCK_ITEMS.find((item) =>
@@ -35,6 +37,15 @@ export function FloatingBottomDock() {
         aria-label="Primary floating navigation"
         className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2"
       >
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+          transition={{
+            duration: 0.72,
+            delay: 0.34,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
         {/* Desktop & Tablet Frosted Dark Pill Dock with left-to-right gliding highlight */}
         <ul
           onMouseLeave={() => setHoveredHref(null)}
@@ -163,6 +174,7 @@ export function FloatingBottomDock() {
             </span>
           </motion.button>
         </div>
+        </motion.div>
       </nav>
 
       <FullscreenMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
