@@ -21,16 +21,8 @@ import eventPegadaianTypography from '@/assets/photos/event-pegadaian-typography
 import eventPegadaianPalette from '@/assets/photos/event-pegadaian-palette.webp'
 import eventHipmiKeynote from '@/assets/photos/event-hipmi-keynote.webp'
 
-import boothSuzukiMain from '@/assets/booth/booth-suzuki-main.webp'
-import boothErtigaStage from '@/assets/booth/booth-ertiga-stage.webp'
-import boothAerial1 from '@/assets/booth/booth-aerial-1.webp'
-import boothAerial2 from '@/assets/booth/booth-aerial-2.webp'
-import boothHinoSakura1 from '@/assets/booth/booth-hino-sakura-1.webp'
-import boothHinoSakura2 from '@/assets/booth/booth-hino-sakura-2.webp'
-import boothShowcaseDark from '@/assets/booth/booth-showcase-dark.webp'
-import boothCompactDisplay from '@/assets/booth/booth-compact-display.webp'
-
 import translationBooth from '@/assets/translation/translation-booth.webp'
+import translationBoothHero from '@/assets/photos/translation-booth-hero.webp'
 import translationDevice from '@/assets/translation/translation-device.webp'
 import translationHeadphone from '@/assets/translation/translation-headphone.webp'
 import translationDelegateMic from '@/assets/translation/translation-delegate-mic.webp'
@@ -143,8 +135,8 @@ export const TRANSLATION_DATA = {
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     slug: 'team-leadership',
-    chapter: '06 / TEAM & LEADERSHIP',
-    title: 'Team & Leadership',
+    chapter: '01 / PEOPLE & LEADERSHIP',
+    title: 'People & Leadership',
     headline: 'THE PEOPLE BEHIND THE IMPACT.',
     category: 'Leadership & Crew',
     brand: 'DDW GROUP',
@@ -203,8 +195,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     slug: 'national-achievements',
-    chapter: '04 / NATIONAL ACHIEVEMENTS',
-    title: '4 MURI Records',
+    chapter: '02 / RECORD-BREAKING MOMENTS',
+    title: 'Record-Breaking Moments',
     headline: 'MILESTONES OF EXCELLENCE.',
     category: 'National Records',
     brand: 'DDW',
@@ -243,8 +235,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     slug: 'international-recognition',
-    chapter: '05 / INTERNATIONAL ACHIEVEMENTS',
-    title: 'International Recognition',
+    chapter: '03 / GLOBAL RECOGNITION',
+    title: 'Global Recognition',
     headline: '1 AWARD. 2 NOMINATIONS.',
     category: 'Global Credentials',
     brand: 'DDW GROUP',
@@ -277,8 +269,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     slug: 'digital-portfolio',
-    chapter: '07–08 / DIGITAL PORTFOLIO',
-    title: 'Digital Portfolio',
+    chapter: '04 / DIGITAL IMPACT',
+    title: 'Digital Impact',
     headline: 'CONTENT THAT CONNECTS. BUILT FOR ENGAGEMENT.',
     category: 'Digital Strategy & Ads',
     brand: 'IDD COMM',
@@ -403,8 +395,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     slug: 'event-portfolio',
-    chapter: '09 / EVENT PORTFOLIO',
-    title: 'Event Portfolio',
+    chapter: '05 / LIVE EXPERIENCES',
+    title: 'Live Experiences',
     headline: 'EXPERIENCES THAT MATTER.',
     category: 'Conferences & Activations',
     brand: 'DDW · IDD',
@@ -471,14 +463,14 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     slug: 'translation-portfolio',
-    chapter: '10 / TRANSLATION PORTFOLIO',
-    title: 'Translation Portfolio',
+    chapter: '06 / BEYOND LANGUAGE',
+    title: 'Beyond Language',
     headline: 'BEYOND LANGUAGE BARRIERS.',
     category: 'Interpretation & AV',
     brand: 'DDW',
     pillar: 'BTL',
     year: '2021–2023',
-    coverPhoto: translationBooth,
+    coverPhoto: translationBoothHero,
     coverAlt: 'Simultaneous interpretation booth and international event translation equipment',
     summary:
       'Specialized document translation, simultaneous & consecutive event interpretation, and complete audio-visual interpreter infrastructure trusted by multilateral institutions and embassies.',
@@ -493,144 +485,9 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       'Hello DDW Communication, I would like to inquire about event interpretation, translation services, or interpreter AV equipment.',
   },
   {
-    slug: 'creative-opening-show',
-    chapter: '11 / CREATIVE OPENING SHOW',
-    title: 'Creative Opening Show',
-    headline: 'MAKE THE OPENING UNFORGETTABLE.',
-    category: 'Visual Ranger Team',
-    brand: 'DDW · RMJ',
-    pillar: 'SHOWS',
-    year: 'SIGNATURE',
-    coverPhoto: BRAND_ASSETS.photos.heroConference,
-    coverAlt: 'High-impact multimedia opening stage production by DDW Communication',
-    summary:
-      'With the latest stage technology and sophisticated multimedia concepts, our Visual Ranger Team creates unforgettable opening ceremonies, product launch moments, and kinetic show sequences.',
-    highlights: [
-      'Led by our dedicated Visual Ranger Team for bespoke show direction',
-      'Integrates LED visual choreography, lighting design, sound scoring, and live performers',
-      'Tailored for institutional grand openings, corporate summits, and flagship product launches',
-    ],
-    layout: 'gallery',
-    gallery: [
-      {
-        title: 'National Summit Opening Stage',
-        caption: 'Widescreen LED visual choreography & live ceremonial lighting',
-        photo: BRAND_ASSETS.photos.heroConference,
-      },
-      {
-        title: 'Keynote & Ceremonial Reveal',
-        caption: 'Synchronized multi-screen visual direction for national leaders',
-        photo: BRAND_ASSETS.photos.stageKeynote,
-      },
-      {
-        title: 'Indonesia Fintech Summit Opening',
-        caption: 'High-contrast multimedia backdrop & institutional branding',
-        photo: teamFintechStage,
-      },
-      {
-        title: 'Hybrid Award Show Production',
-        caption: '3D stage rendering & broadcast-ready award show visuals',
-        photo: BRAND_ASSETS.photos.pegadaianAward,
-      },
-    ],
-    externalLinks: [
-      {
-        label: 'Visual Ranger Showreel I',
-        platform: 'Instagram Reel',
-        href: 'https://www.instagram.com/reel/CuuKtESA34v/?igsh=MWs0MnRndGxtcGhnaw==',
-      },
-      {
-        label: 'Visual Ranger Showreel II',
-        platform: 'Instagram Post',
-        href: 'https://www.instagram.com/p/CKeASZaA0Os/?igsh=MTVkaTBuNGFydzFncg==',
-      },
-      {
-        label: 'Visual Ranger Showreel III',
-        platform: 'Instagram Reel',
-        href: 'https://www.instagram.com/reel/CtJ-lAjAyCH/?igsh=bmsyYTc4Z2Y3Mjhq',
-      },
-      {
-        label: 'Visual Ranger Showreel IV',
-        platform: 'Instagram Reel',
-        href: 'https://www.instagram.com/reel/CmTvKCLAiV4/?igsh=bWNqZzRsZDExamhl',
-      },
-    ],
-    whatsappPrompt:
-      'Hello DDW Communication, I would like to explore a Creative Opening Show concept with your Visual Ranger Team.',
-  },
-  {
-    slug: 'automotive-booth',
-    chapter: '12 / AUTOMOTIVE BOOTH',
-    title: 'Automotive Booth',
-    headline: 'DESIGNED TO STAND OUT.',
-    category: 'Exhibition & Booth',
-    brand: 'DDW · RMJ',
-    pillar: 'BTL',
-    year: 'AUTO SHOWS',
-    coverPhoto: BRAND_ASSETS.photos.exhibitionBsd,
-    coverAlt: 'Large-scale automotive and industry exhibition booth production at ICE BSD',
-    summary:
-      'Architectural booth design, structural fabrication, lighting engineering, and on-site exhibition management engineered to command floor presence at major Indonesian automotive and trade shows.',
-    highlights: [
-      'Turnkey 3D spatial design, custom carpentry, steel rigging, and lighting execution',
-      'Experience across flagship automotive pavilions including Suzuki, All New Ertiga, and Hino',
-      'Delivered at premier national exhibition venues including ICE BSD and Jakarta halls',
-    ],
-    layout: 'gallery',
-    gallery: [
-      {
-        title: 'ICE BSD Exhibition Pavilion',
-        caption: 'Large-span corporate exhibition floor execution',
-        photo: BRAND_ASSETS.photos.exhibitionBsd,
-      },
-      {
-        title: 'Suzuki Main Showroom Booth',
-        caption: 'Illuminated brand fascia & high-traffic vehicle display',
-        photo: boothSuzukiMain,
-      },
-      {
-        title: 'All New Ertiga Launch Stage',
-        caption: 'Dedicated hero car reveal stage & overhead LED branding',
-        photo: boothErtigaStage,
-      },
-      {
-        title: 'Exhibition Hall Aerial View I',
-        caption: 'Spatial visitor flow & multi-zone automotive floorplan',
-        photo: boothAerial1,
-      },
-      {
-        title: 'Exhibition Hall Aerial View II',
-        caption: 'Dealer consultation lounge & display island layout',
-        photo: boothAerial2,
-      },
-      {
-        title: 'Hino Total Support Pavilion I',
-        caption: 'Thematic cherry-blossom installation & commercial fleet zone',
-        photo: boothHinoSakura1,
-      },
-      {
-        title: 'Hino Total Support Pavilion II',
-        caption: 'Elevated signage & interactive brand hospitality area',
-        photo: boothHinoSakura2,
-      },
-      {
-        title: 'Dark-Theme Automotive Showcase',
-        caption: 'Dramatic spotlighting for premium vehicle showcase',
-        photo: boothShowcaseDark,
-      },
-      {
-        title: 'Compact Mall Activation Booth',
-        caption: 'Modular mall atrium vehicle display & sales desk',
-        photo: boothCompactDisplay,
-      },
-    ],
-    whatsappPrompt:
-      'Hello DDW Communication, I would like to inquire about exhibition booth design and fabrication.',
-  },
-  {
     slug: 'backstagers-network',
-    chapter: '14 / BACKSTAGERS',
-    title: 'Backstagers Network',
+    chapter: '07 / INDUSTRY NETWORK',
+    title: 'Industry Network',
     headline: 'STRONGER THROUGH COLLABORATION.',
     category: 'Industry Association',
     brand: 'DDW · IDD · RMJ',

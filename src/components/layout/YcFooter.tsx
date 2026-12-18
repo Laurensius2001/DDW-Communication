@@ -182,7 +182,8 @@ export function YcFooter() {
                   Keep in touch &mdash;
                 </strong>{' '}
                 Discuss an upcoming national summit, corporate activation,
-                exhibition booth, or integrated campaign directly with our team.
+                interpretation event, or integrated campaign directly with our
+                team.
               </p>
 
               {/* Rounded Pill Direct-Contact Bar matching mockup's sleek dark pill */}

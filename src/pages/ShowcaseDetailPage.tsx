@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Maximize2 } from 'lucide-react'
+import { ArrowDown, Maximize2 } from 'lucide-react'
 import {
   SHOWCASE_ITEMS,
   TRANSLATION_DATA,
@@ -9,7 +9,7 @@ import {
   type ShowcaseItem,
   type ShowcaseMediaItem,
 } from '@/lib/showcase-data'
-import { buildWhatsAppUrl } from '@/lib/site-config'
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config'
 import { LazyImage } from '@/components/common/LazyImage'
 import { DetailChapterInsert } from '@/components/sections/detail/DetailChapterInsert'
 import { DetailEditorialGallery } from '@/components/sections/detail/DetailEditorialGallery'
@@ -28,6 +28,33 @@ function ShowcaseDetailContent({
 }: ShowcaseDetailContentProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
   const [entered, setEntered] = useState(false)
+  const [hasScrolled, setHasScrolled] = useState(false)
+  const contentSheetRef = useRef<HTMLDivElement | null>(null)
+
+  const isMuriHero = item.layout === 'national-achievements'
+  const isIntlHero = item.layout === 'international-recognition'
+  const isBackstagersHero = item.layout === 'backstagers'
+  const isOverlayHero = isMuriHero || isIntlHero
+  const isSoftDimmedHero =
+    isOverlayHero || isBackstagersHero || item.layout === 'translation'
+  const muriRecords = SITE_CONFIG.achievements.muriRecords
+  const intlRecognitions = SITE_CONFIG.achievements.internationalRecognitions
+
+  useEffect(() => {
+    const onScroll = () => {
+      setHasScrolled(window.scrollY > 36)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const handleScrollToDetails = () => {
+    contentSheetRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  }
 
   const frames: ShowcaseMediaItem[] = useMemo(() => {
     const rawGallery =
@@ -68,37 +95,270 @@ function ShowcaseDetailContent({
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-center"
+          className={
+            isSoftDimmedHero
+              ? 'h-full w-full scale-[1.03] object-cover object-center blur-[2.5px] brightness-[0.82]'
+              : 'h-full w-full object-cover object-center'
+          }
         />
 
         {/* Balanced top & bottom cinematic gradient for razor-sharp white typography */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/65"
+          className={
+            isSoftDimmedHero
+              ? 'pointer-events-none absolute inset-0 bg-gradient-to-b from-black/62 via-black/42 to-black/72'
+              : 'pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/65'
+          }
         />
 
         {/* Overlay Typography matching Your Creative Case Study Hero */}
-        <div className="yc-container absolute inset-0 flex flex-col items-center justify-between pt-[86px] pb-[128px] text-center md:pt-[22px] md:pb-[144px]">
+        <div className="yc-container absolute inset-0 flex flex-col items-center justify-between pt-[86px] pb-[106px] text-center md:pt-[26px] md:pb-[116px]">
           {/* Top-Center Monumental White Title */}
-          <motion.h1
+          <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="font-[family-name:var(--font-display)] max-w-[16ch] text-[40px] leading-[0.94] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:max-w-[20ch] sm:text-[62px] lg:max-w-[18ch] lg:text-[82px]"
+            className="flex flex-col items-center"
           >
-            {item.title}
-          </motion.h1>
+            <h1 className="font-[family-name:var(--font-display)] max-w-[16ch] text-[38px] leading-[0.94] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:max-w-[20ch] sm:text-[62px] lg:max-w-[18ch] lg:text-[82px]">
+              {item.title}
+            </h1>
+            {isMuriHero && (
+              <p className="mt-2.5 text-[11px] font-bold tracking-[0.26em] text-ddw-champagne-soft uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-[13px]">
+                {item.headline}
+              </p>
+            )}
+            {isIntlHero && (
+              <p className="mt-2.5 text-[10.5px] font-bold tracking-[0.22em] text-ddw-champagne-soft uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-[12.5px]">
+                1 Individual CEO Award &middot; 2 Corporate Nominations
+              </p>
+            )}
+          </motion.div>
 
-          {/* Bottom-Center White Editorial Subtitle */}
+          {/* National Achievements Hero Overlay: 4 MURI RECORDS lockup + Borderless Floating Typography */}
+          {isMuriHero && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="my-auto w-full max-w-5xl"
+            >
+              {/* Signature centered "4 | MURI RECORDS" architectural lockup flanked by subtle hairlines */}
+              <div className="mb-7 flex items-center justify-center gap-5 sm:mb-9 sm:gap-7">
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-white/25 sm:block"
+                />
+                <div className="inline-flex items-center gap-3.5 sm:gap-4">
+                  <span className="font-[family-name:var(--font-display)] text-[46px] leading-[0.82] font-extrabold tracking-[-0.04em] text-ddw-champagne-soft drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)] sm:text-[56px] md:text-[64px]">
+                    4
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-9 w-px bg-ddw-champagne/65 sm:h-11 md:h-12"
+                  />
+                  <div className="text-left leading-[1.05] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                    <span className="font-[family-name:var(--font-display)] block text-[14px] font-medium tracking-[0.26em] text-white/85 uppercase sm:text-[17px] md:text-[19px]">
+                      MURI
+                    </span>
+                    <span className="font-[family-name:var(--font-display)] block text-[18px] font-extrabold tracking-[0.12em] text-white uppercase sm:text-[22px] md:text-[26px]">
+                      RECORDS
+                    </span>
+                  </div>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-white/25 sm:block"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4 md:gap-x-10 lg:gap-x-12">
+                {muriRecords.map((record, idx) => {
+                  const isRightOnMobile = idx % 2 === 1
+                  return (
+                    <div
+                      key={record.client}
+                      className={
+                        isRightOnMobile
+                          ? 'text-right md:text-left'
+                          : 'text-left'
+                      }
+                    >
+                      <span className="font-[family-name:var(--font-display)] block text-[36px] leading-none font-bold tracking-[-0.04em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)] sm:text-[44px] md:text-[52px] lg:text-[62px]">
+                        {record.year}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={
+                          isRightOnMobile
+                            ? 'mt-2.5 ml-auto block h-[2px] w-7 bg-ddw-champagne md:mt-3.5 md:ml-0'
+                            : 'mt-2.5 block h-[2px] w-7 bg-ddw-champagne md:mt-3.5'
+                        }
+                      />
+                      <p className="mt-2.5 text-[12px] font-bold tracking-[0.1em] text-ddw-champagne-soft uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-[13px] md:mt-3 md:text-[14px]">
+                        {record.client}
+                      </p>
+                      <p className="mt-1.5 text-[11.5px] leading-[1.45] text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-[12.5px] md:text-[13.5px] md:leading-[1.5]">
+                        {record.title}
+                      </p>
+                    </div>
+                  )
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {/* International Recognition Hero Overlay: Borderless Floating Typography + Award Logos */}
+          {isIntlHero && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="my-auto w-full max-w-5xl"
+            >
+              <div className="grid grid-cols-1 gap-y-5 md:grid-cols-3 md:gap-x-10 lg:gap-x-14">
+                {intlRecognitions.map((rec) => {
+                  const isDarkLogo = rec.organization
+                    .toLowerCase()
+                    .includes('bid')
+                  return (
+                    <div
+                      key={rec.organization}
+                      className="flex items-center justify-between gap-4 text-left md:block"
+                    >
+                      <div>
+                        <div className="flex items-center gap-3 md:justify-between md:gap-4">
+                          <span className="font-[family-name:var(--font-display)] block text-[34px] leading-none font-bold tracking-[-0.04em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)] sm:text-[42px] md:text-[52px] lg:text-[62px]">
+                            {rec.year}
+                          </span>
+                          <img
+                            src={rec.logo}
+                            alt={rec.organization}
+                            loading="eager"
+                            decoding="async"
+                            className={
+                              isDarkLogo
+                                ? 'hidden h-9 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] md:block lg:h-10'
+                                : 'hidden h-11 w-auto object-contain brightness-125 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:block lg:h-12'
+                            }
+                          />
+                        </div>
+
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 block h-[2px] w-7 bg-ddw-champagne md:mt-3.5"
+                        />
+
+                        <p className="mt-2 text-[12.5px] font-bold tracking-[0.1em] text-ddw-champagne-soft uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-[13.5px] md:mt-3 md:text-[14.5px]">
+                          {rec.organization}
+                        </p>
+                        <p className="mt-1 text-[12px] leading-[1.4] font-medium text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-[13px] md:text-[14px]">
+                          {rec.distinction}
+                        </p>
+                        <p className="mt-0.5 hidden text-[12px] leading-[1.45] text-white/75 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] md:block">
+                          {rec.scope}
+                        </p>
+                      </div>
+
+                      {/* Mobile right-aligned award emblem */}
+                      <img
+                        src={rec.logo}
+                        alt={rec.organization}
+                        loading="eager"
+                        decoding="async"
+                        className={
+                          isDarkLogo
+                            ? 'h-8 w-auto max-w-[96px] shrink-0 object-contain brightness-0 invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] md:hidden'
+                            : 'h-12 w-auto max-w-[96px] shrink-0 object-contain brightness-125 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:hidden'
+                        }
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Backstagers Network Hero Overlay: Clean Floating Center Statement */}
+          {isBackstagersHero && (
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.78,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="my-auto flex flex-col items-center text-center"
+            >
+              <span
+                aria-hidden="true"
+                className="mb-4 block h-[2px] w-10 bg-ddw-champagne"
+              />
+              <p className="font-[family-name:var(--font-display)] text-[30px] leading-[1.08] font-bold tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)] sm:text-[44px] md:text-[54px] lg:text-[62px]">
+                Member of Stage Indonesia
+              </p>
+              <span
+                aria-hidden="true"
+                className="mt-4 block h-[2px] w-10 bg-ddw-champagne"
+              />
+            </motion.div>
+          )}
+
+          {/* Bottom-Center Editorial Subtitle + Interactive Scroll-Down Cue */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto flex max-w-2xl flex-col items-center gap-4"
+            transition={{ duration: 0.72, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto flex max-w-2xl flex-col items-center gap-4 md:gap-5"
           >
-            <p className="font-[family-name:var(--font-display)] text-[20px] leading-[1.2] font-semibold tracking-[-0.015em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)] sm:text-[26px] md:text-[32px]">
-              {item.headline}
-            </p>
+            {!isOverlayHero && (
+              <p className="font-[family-name:var(--font-display)] text-[20px] leading-[1.2] font-semibold tracking-[-0.015em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)] sm:text-[26px] md:text-[32px]">
+                {item.headline}
+              </p>
+            )}
+
+            {/* Clickable Animated Scroll Indicator guiding users down to the detail sheet */}
+            <motion.button
+              type="button"
+              onClick={handleScrollToDetails}
+              aria-label="Scroll down to view project details"
+              animate={{
+                opacity: hasScrolled ? 0 : 1,
+                y: hasScrolled ? 8 : 0,
+              }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className={
+                hasScrolled
+                  ? 'pointer-events-none inline-flex flex-col items-center gap-1.5 text-white/85'
+                  : 'group inline-flex cursor-pointer flex-col items-center gap-1.5 text-white/90 transition-colors hover:text-ddw-champagne-soft'
+              }
+            >
+              <span className="pl-[0.22em] text-[9.5px] font-bold tracking-[0.22em] uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)] sm:text-[10px]">
+                Scroll for details
+              </span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ y: [0, 4, 0] }}
+                transition={{
+                  duration: 1.65,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-black/25 backdrop-blur-sm transition-colors group-hover:border-ddw-champagne-soft group-hover:bg-black/45"
+              >
+                <ArrowDown className="h-3.5 w-3.5" />
+              </motion.span>
+            </motion.button>
           </motion.div>
         </div>
 
@@ -115,7 +375,11 @@ function ShowcaseDetailContent({
       </section>
 
       {/* 2. SLIDING IVORY CONTENT SHEET (pulled up over photo so rounded corners show immediately) */}
-      <div className="relative z-20 -mt-10 rounded-t-[26px] bg-ddw-ivory shadow-[0_-18px_50px_rgba(17,17,17,0.18)] md:-mt-14 md:rounded-t-[36px]">
+      <div
+        ref={contentSheetRef}
+        id="detail-content-sheet"
+        className="relative z-20 -mt-10 rounded-t-[26px] bg-ddw-ivory shadow-[0_-18px_50px_rgba(17,17,17,0.18)] md:-mt-14 md:rounded-t-[36px]"
+      >
         {/* Subtle 3-2-3 hairline guides inside the opaque sliding Ivory sheet */}
         <div
           aria-hidden="true"
@@ -159,7 +423,7 @@ function ShowcaseDetailContent({
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="flex flex-col items-start gap-3.5 pt-2">
                   <a
                     href={buildWhatsAppUrl(item.whatsappPrompt)}
                     target="_blank"
@@ -174,6 +438,23 @@ function ShowcaseDetailContent({
                       &rarr;
                     </span>
                   </a>
+
+                  {item.slug === 'event-portfolio' && (
+                    <a
+                      href={SITE_CONFIG.contacts.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="yc-pill-btn px-5 py-2.5 text-[12px]"
+                    >
+                      <span aria-hidden="true" className="yc-arrow-in">
+                        &rarr;
+                      </span>
+                      <span>View More Portfolio</span>
+                      <span aria-hidden="true" className="yc-arrow-out">
+                        &rarr;
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
 

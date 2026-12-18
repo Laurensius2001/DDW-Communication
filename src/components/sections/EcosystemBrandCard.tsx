@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import { LazyImage } from '@/components/common/LazyImage'
 import { buildWhatsAppUrl } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -51,24 +50,6 @@ export function EcosystemBrandCard({ brand, index }: EcosystemBrandCardProps) {
           {brand.fullName}
         </span>
       </div>
-
-      {/* Sharp 0px Project Photograph (object-contain) */}
-      <a
-        href={buildWhatsAppUrl(brand.whatsappMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Connect with ${brand.name} on WhatsApp`}
-        className="relative mb-6 block w-full overflow-hidden"
-      >
-        <LazyImage
-          src={brand.photo}
-          alt={brand.photoAlt}
-          className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-        />
-        <span className="absolute top-4 left-4 rounded-full bg-ddw-white px-4 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ddw-charcoal uppercase shadow-xs">
-          {brand.photoCaption}
-        </span>
-      </a>
 
       {/* Editorial Positioning & Copy */}
       <h3 className="font-[family-name:var(--font-display)] text-[26px] leading-tight font-bold tracking-[-0.02em] text-ddw-charcoal">

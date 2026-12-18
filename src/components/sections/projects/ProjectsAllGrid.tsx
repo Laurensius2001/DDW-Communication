@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'events', label: 'Events & Live' },
-  { id: 'digital', label: 'Digital & Brands' },
-  { id: 'spatial', label: 'Booth & Translation' },
+  { id: 'events', label: 'Events' },
+  { id: 'digital', label: 'Digital & Network' },
+  { id: 'translation', label: 'Translation & AV' },
   { id: 'credentials', label: 'Awards & People' },
 ] as const
 
@@ -20,13 +20,13 @@ type FilterId = (typeof FILTERS)[number]['id']
 function matchesFilter(slug: string, filter: FilterId): boolean {
   if (filter === 'all') return true
   if (filter === 'events') {
-    return slug === 'event-portfolio' || slug === 'creative-opening-show'
+    return slug === 'event-portfolio'
   }
   if (filter === 'digital') {
     return slug === 'digital-portfolio' || slug === 'backstagers-network'
   }
-  if (filter === 'spatial') {
-    return slug === 'automotive-booth' || slug === 'translation-portfolio'
+  if (filter === 'translation') {
+    return slug === 'translation-portfolio'
   }
   return (
     slug === 'team-leadership' ||

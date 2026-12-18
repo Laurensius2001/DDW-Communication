@@ -1,26 +1,28 @@
 import { motion } from 'motion/react'
-import {
-  BRAND_ASSETS,
-  SITE_CONFIG,
-  buildWhatsAppUrl,
-} from '@/lib/site-config'
-import { LazyImage } from '@/components/common/LazyImage'
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config'
+import serviceAtlVisual from '@/assets/photos/service-atl.webp'
+import serviceTtlVisual from '@/assets/photos/service-ttl.webp'
+import serviceBtlVisual from '@/assets/photos/service-btl.webp'
+import { cn } from '@/lib/utils'
 
 const PILLAR_VISUALS = [
   {
-    photo: BRAND_ASSETS.photos.stageKeynote,
-    alt: 'Above The Line institutional media, keynote, and PR communication production',
+    photo: serviceAtlVisual,
+    alt: 'Above The Line — Director chair and film clapperboard production visual',
     tag: 'ATL · Mass Reach',
+    sizeClass: 'max-h-[168px] sm:max-h-[184px]',
   },
   {
-    photo: BRAND_ASSETS.photos.fintechSummit,
-    alt: 'Through The Line digital strategy and integrated summit campaign',
+    photo: serviceTtlVisual,
+    alt: 'Through The Line — Digital engagement and social ecosystem visual',
     tag: 'TTL · Digital',
+    sizeClass: 'max-h-[148px] sm:max-h-[162px]',
   },
   {
-    photo: BRAND_ASSETS.photos.munasJapnas,
-    alt: 'Below The Line national conference, event production, and show management',
+    photo: serviceBtlVisual,
+    alt: 'Below The Line — Live event stage and spatial pavilion visual',
     tag: 'BTL · Live Experience',
+    sizeClass: 'max-h-[158px] sm:max-h-[172px]',
   },
 ] as const
 
@@ -84,10 +86,16 @@ export function WhatWeDoSection() {
           </motion.div>
         </div>
 
-        {/* 3-Column Rounded Service Pillars */}
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:mt-20 lg:grid-cols-3 lg:gap-7">
+        {/* 3 Service Pillars snapped directly to the 8-col 3-2-3 Swiss hairline grid */}
+        <div className="mt-14 grid grid-cols-1 gap-12 border-t border-ddw-charcoal/12 pt-10 lg:mt-20 lg:grid-cols-8 lg:gap-7 lg:pt-12">
           {whatWeDo.pillars.map((pillar, idx) => {
             const visual = PILLAR_VISUALS[idx]
+            const colSpanClass =
+              idx === 0
+                ? 'lg:col-span-3 lg:pr-4'
+                : idx === 1
+                  ? 'lg:col-span-2 lg:px-1'
+                  : 'lg:col-span-3 lg:pl-4'
 
             return (
               <motion.article
@@ -100,31 +108,32 @@ export function WhatWeDoSection() {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col"
+                className={cn('group flex flex-col', colSpanClass)}
               >
-                <a
-                  href={buildWhatsAppUrl(
-                    `Hello DDW Communication, I would like to discuss ${pillar.code} (${pillar.title}) services for our upcoming initiative.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative mb-6 block w-full overflow-hidden"
-                >
-                  <LazyImage
+                {/* Clean editorial eyebrow (no pill badge clutter) */}
+                <p className="text-[10.5px] font-bold tracking-[0.18em] text-ddw-champagne uppercase">
+                  {visual.tag}
+                </p>
+
+                {/* Compact, uniform-height floating 3D object stage — decorative visual, non-link */}
+                <div className="my-6 flex h-[168px] w-full items-center justify-center sm:h-[184px]">
+                  <img
                     src={visual.photo}
                     alt={visual.alt}
-                    className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    loading="lazy"
+                    decoding="async"
+                    className={cn(
+                      'w-auto max-w-[210px] object-contain drop-shadow-[0_14px_24px_rgba(17,17,17,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.03] xl:max-w-[235px]',
+                      visual.sizeClass,
+                    )}
                   />
-                  <span className="absolute top-4 left-4 rounded-full bg-ddw-white px-4 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ddw-charcoal uppercase shadow-xs">
-                    {visual.tag}
-                  </span>
-                </a>
+                </div>
 
-                <h3 className="font-[family-name:var(--font-display)] text-[24px] leading-[1.1] font-bold tracking-[-0.02em] text-ddw-charcoal md:text-[28px]">
+                <h3 className="font-[family-name:var(--font-display)] text-[22px] leading-[1.12] font-bold tracking-[-0.02em] text-ddw-charcoal xl:text-[26px]">
                   {pillar.code} &mdash; {pillar.title}
                 </h3>
 
-                <p className="mt-3 text-[15px] leading-[1.5] text-ddw-stone-dark">
+                <p className="mt-3 text-[15px] leading-[1.52] text-ddw-stone-dark">
                   {pillar.summary}
                 </p>
 

@@ -209,8 +209,6 @@ export const SITE_CONFIG = {
         capabilities: [
           'Meetings, Incentives & Conferences',
           'Event Management & Brand Activation',
-          'Exhibitions & Booth Production',
-          'Creative Opening Shows & Show Management',
           'Event Translation & Interpretation',
         ],
       },

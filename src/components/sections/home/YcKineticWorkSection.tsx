@@ -1,5 +1,6 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import {
   motion,
   useReducedMotion,
@@ -34,6 +35,7 @@ const LETTERS: KineticLetter[] = [
 interface ClientBadge {
   name: string
   sublabel: string
+  href: string
   bgClass: string
   textClass: string
   leftClass: string
@@ -48,14 +50,15 @@ interface ClientBadge {
   mobileStickyTopClass: string
 }
 
-// 5 tightly spaced client badges calibrated 1:1 to the mockup constellation (desktop) & sticky stacked deck (mobile)
+// 5 tightly spaced interactive showcase badges (desktop) & sticky stacked deck cards (mobile)
 const CLIENT_BADGES: ClientBadge[] = [
   {
-    name: '50th HIPMI',
-    sublabel: 'National Summit',
+    name: 'EAROPH International Conference',
+    sublabel: 'Global Dialogue. International Collaboration.',
+    href: 'https://youtu.be/Kox5Cdt1nmA?si=4B9Q_40kBeE8tYi8',
     bgClass: 'bg-[#C9F27B]',
     textClass: 'text-ddw-charcoal',
-    leftClass: 'left-[26%]',
+    leftClass: 'left-[22%]',
     rotate: -12,
     layer: 'behind',
     startAt: 0.21,
@@ -67,11 +70,12 @@ const CLIENT_BADGES: ClientBadge[] = [
     mobileStickyTopClass: 'top-[calc(13svh+166px)]',
   },
   {
-    name: 'Plaza Indonesia',
-    sublabel: 'MURI Record',
+    name: 'International Korea Road Conference',
+    sublabel: 'Connecting Global Expertise.',
+    href: 'https://youtu.be/CexYm49WEh8?si=DAwP6fBxBjbBuZVK',
     bgClass: 'bg-[#C8CBE6]',
     textClass: 'text-ddw-charcoal',
-    leftClass: 'left-[42%]',
+    leftClass: 'left-[39%]',
     rotate: 11,
     layer: 'behind',
     startAt: 0.26,
@@ -83,11 +87,12 @@ const CLIENT_BADGES: ClientBadge[] = [
     mobileStickyTopClass: 'top-[calc(13svh+172px)]',
   },
   {
-    name: 'Suzuki',
-    sublabel: 'MURI Record',
+    name: 'IP Summit 2026',
+    sublabel: 'Government. Ideas. Innovation. Impact.',
+    href: 'https://youtu.be/0fv1YXeVtk8?si=YhbfcgVgJn2_RhhC',
     bgClass: 'bg-[#E58760]',
     textClass: 'text-ddw-charcoal',
-    leftClass: 'left-[59%]',
+    leftClass: 'left-[55%]',
     rotate: -8,
     layer: 'behind',
     startAt: 0.31,
@@ -99,11 +104,12 @@ const CLIENT_BADGES: ClientBadge[] = [
     mobileStickyTopClass: 'top-[calc(13svh+176px)]',
   },
   {
-    name: 'World Bank',
-    sublabel: 'Global Forum',
+    name: 'HKN Run 2026',
+    sublabel: '746 People Run Together. Making an Impact.',
+    href: 'https://youtu.be/I6rFW64334Q?is=-mKxvnksrnMOTC6F',
     bgClass: 'bg-[#2D5BFF]',
     textClass: 'text-white',
-    leftClass: 'left-[23.5%]',
+    leftClass: 'left-[20%]',
     rotate: 15,
     layer: 'front',
     startAt: 0.36,
@@ -115,11 +121,12 @@ const CLIENT_BADGES: ClientBadge[] = [
     mobileStickyTopClass: 'top-[calc(13svh+180px)]',
   },
   {
-    name: 'Pegadaian',
-    sublabel: 'Excellence Award',
+    name: 'Signature Motion & Visual Experiences',
+    sublabel: 'Creative Bumper Showcase.',
+    href: 'https://drive.google.com/drive/folders/17J7dCLQoPgVjqaD-73h_PnXz1oGndeB1?usp=sharing',
     bgClass: 'bg-[#DCE3E1]',
     textClass: 'text-ddw-charcoal',
-    leftClass: 'left-[49%]',
+    leftClass: 'left-[45%]',
     rotate: -10,
     layer: 'front',
     startAt: 0.43,
@@ -170,7 +177,7 @@ function MobileStickyDeckCard({
       />
       <div
         style={{ zIndex: 20 + index }}
-        className={`sticky ${badge.mobileStickyTopClass} mx-auto w-[72vw] max-w-[284px]`}
+        className={`sticky ${badge.mobileStickyTopClass} mx-auto w-[78vw] max-w-[304px]`}
       >
         <motion.div
           style={
@@ -178,14 +185,26 @@ function MobileStickyDeckCard({
               ? { rotate: badge.mobileEndRotate }
               : { rotate, x, scale }
           }
-          className={`flex aspect-[16/11] w-full transform-gpu flex-col items-center justify-center rounded-[20px] px-6 text-center shadow-[0_14px_34px_rgba(17,17,17,0.14)] will-change-transform [backface-visibility:hidden] ${badge.bgClass} ${badge.textClass}`}
+          className={`aspect-[16/11] w-full transform-gpu rounded-[20px] shadow-[0_14px_34px_rgba(17,17,17,0.14)] will-change-transform [backface-visibility:hidden] ${badge.bgClass} ${badge.textClass}`}
         >
-          <span className="font-[family-name:var(--font-display)] text-[26px] leading-none font-extrabold tracking-[-0.03em] sm:text-[30px]">
-            {badge.name}
-          </span>
-          <span className="mt-2 text-[9.5px] font-semibold tracking-[0.16em] uppercase opacity-75">
-            {badge.sublabel}
-          </span>
+          <a
+            href={badge.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${badge.name}`}
+            className="group flex h-full w-full flex-col items-center justify-center rounded-[20px] px-5 py-5 text-center transition-opacity active:opacity-85"
+          >
+            <span className="font-[family-name:var(--font-display)] text-[19px] leading-[1.12] font-extrabold tracking-[-0.025em] sm:text-[22px]">
+              {badge.name}
+            </span>
+            <span className="mt-2 max-w-[26ch] text-[10.5px] leading-[1.35] font-semibold opacity-80 sm:text-[11.5px]">
+              {badge.sublabel}
+            </span>
+            <span className="mt-3 inline-flex items-center gap-1 text-[9px] font-bold tracking-[0.18em] uppercase opacity-75">
+              <span>Watch</span>
+              <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:-rotate-45" />
+            </span>
+          </a>
         </motion.div>
       </div>
 
@@ -348,10 +367,10 @@ export function YcKineticWorkSection({
             </div>
           </div>
 
-          {/* Refined Single-Line OUR WORK Letters */}
+          {/* Refined Single-Line OUR WORK Letters (pointer-events-none so back-layer badges remain clickable) */}
           <h2
             id="yc-kinetic-work-heading"
-            className="yc-container relative z-20 flex w-full items-center justify-center select-none"
+            className="yc-container pointer-events-none relative z-20 flex w-full items-center justify-center select-none"
           >
             <span className="inline-flex items-baseline justify-center">
               {LETTERS.map((item, idx) =>
@@ -375,23 +394,27 @@ export function YcKineticWorkSection({
             </span>
           </h2>
 
-          {/* Tightly Spaced Floating Tilted Client Badges */}
+          {/* Tightly Spaced Clickable Floating Tilted Showcase Badges */}
           {CLIENT_BADGES.map((badge) => (
-            <div
+            <a
               key={badge.name}
+              href={badge.href}
+              target="_blank"
+              rel="noopener noreferrer"
               data-yc-badge
-              aria-hidden="true"
-              className={`pointer-events-none absolute top-1/2 flex h-[98px] min-w-[248px] flex-col items-center justify-center rounded-full px-9 shadow-md will-change-transform xl:h-[112px] xl:min-w-[290px] ${badge.bgClass} ${badge.textClass} ${badge.leftClass} ${
+              aria-label={`Open ${badge.name}`}
+              className={`group pointer-events-auto absolute top-1/2 flex min-h-[104px] min-w-[270px] max-w-[356px] cursor-pointer flex-col items-center justify-center rounded-full px-8 py-4 text-center shadow-md transition-shadow duration-300 hover:shadow-xl will-change-transform xl:min-h-[114px] xl:min-w-[300px] xl:max-w-[396px] xl:px-9 ${badge.bgClass} ${badge.textClass} ${badge.leftClass} ${
                 badge.layer === 'front' ? 'z-30' : 'z-10'
               }`}
             >
-              <span className="font-[family-name:var(--font-display)] text-[24px] leading-none font-extrabold tracking-[-0.025em] whitespace-nowrap xl:text-[29px]">
-                {badge.name}
+              <span className="font-[family-name:var(--font-display)] inline-flex items-center justify-center gap-1.5 text-[17px] leading-[1.12] font-extrabold tracking-[-0.02em] xl:text-[20px]">
+                <span>{badge.name}</span>
+                <ArrowRight className="h-4 w-4 shrink-0 opacity-75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45 group-hover:opacity-100" />
               </span>
-              <span className="mt-1 text-[10px] font-semibold tracking-[0.14em] uppercase opacity-75">
+              <span className="mt-1.5 max-w-[32ch] text-[10px] leading-[1.28] font-semibold tracking-[0.06em] opacity-80 xl:text-[10.5px]">
                 {badge.sublabel}
               </span>
-            </div>
+            </a>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { BootPreloaderController } from '@/components/common/BootPreloaderController'
+import { FloatingBottomDock } from '@/components/layout/FloatingBottomDock'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { DetailLayout } from '@/components/layout/DetailLayout'
 import { HomePage } from '@/pages/HomePage'
@@ -65,24 +66,29 @@ function PageFallback() {
 
 export function App() {
   return (
-    <Suspense fallback={<PageFallback />}>
-      <BootPreloaderController />
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/brands" element={<BrandsPage />} />
-          <Route path="/company-profile" element={<CompanyProfilePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Route>
+    <>
+      <Suspense fallback={<PageFallback />}>
+        <BootPreloaderController />
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/brands" element={<BrandsPage />} />
+            <Route path="/company-profile" element={<CompanyProfilePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Route>
 
-        <Route element={<DetailLayout />}>
-          <Route path="/showcase/:slug" element={<ShowcaseDetailPage />} />
-        </Route>
-      </Routes>
-    </Suspense>
+          <Route element={<DetailLayout />}>
+            <Route path="/showcase/:slug" element={<ShowcaseDetailPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+
+      {/* Mounted once permanently outside Suspense & layouts so MENU / Dock never jumps or remounts across routes */}
+      <FloatingBottomDock />
+    </>
   )
 }
 

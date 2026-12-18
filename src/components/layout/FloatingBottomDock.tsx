@@ -94,16 +94,17 @@ export function FloatingBottomDock() {
           })}
         </ul>
 
-        {/* Mobile Refined Obsidian-Glass Dock: optional circular Back pill + morphing MENU <-> X lamp spout */}
-        <div className="flex items-center gap-2.5 sm:hidden">
+        {/* Mobile Refined Obsidian-Glass Dock: MENU stays 100% locked dead-center; Back pill floats cleanly to its left */}
+        <div className="relative flex items-center justify-center sm:hidden">
           <AnimatePresence>
             {isDetailPage && !menuOpen && (
               <motion.div
                 key="mobile-back-pill"
-                initial={{ opacity: 0, scale: 0.75, x: 10 }}
+                initial={{ opacity: 0, scale: 0.78, x: 8 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.75, x: 10 }}
+                exit={{ opacity: 0, scale: 0.78, x: 8 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute top-1/2 right-full mr-2.5 -translate-y-1/2"
               >
                 <Link
                   to="/projects"

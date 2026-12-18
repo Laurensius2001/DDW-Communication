@@ -1,6 +1,5 @@
 import { BRAND_ASSETS } from '@/lib/site-config'
-import boothSuzukiMain from '@/assets/booth/booth-suzuki-main.webp'
-import translationBooth from '@/assets/translation/translation-booth.webp'
+import translationBoothHero from '@/assets/photos/translation-booth-hero.webp'
 import {
   YcSectorChapter,
   type YcChapterProject,
@@ -17,13 +16,13 @@ const EVENTS_CHAPTER: YcChapterProject[] = [
     alt: 'Munas L. Japnas national convention stage and hall production',
   },
   {
-    slug: 'creative-opening-show',
-    title: 'Creative Opening Shows & Live Stage',
+    slug: 'event-portfolio',
+    title: 'National Job Fair 2024 JCC',
     summary:
-      'Original choreography, concert production, theatrical lighting, and live show direction.',
-    category: 'Show Management',
-    photo: BRAND_ASSETS.photos.stageKeynote,
-    alt: 'Live theatrical stage lighting and creative opening show production',
+      'Large-scale venue activation, crowd flow coordination, and full on-ground production delivery.',
+    category: 'Brand Activation',
+    photo: BRAND_ASSETS.photos.jobfair,
+    alt: 'National Job Fair 2024 JCC floor activation and production team',
   },
   {
     slug: 'event-portfolio',
@@ -66,24 +65,24 @@ const DIGITAL_RECOGNITION_CHAPTER: YcChapterProject[] = [
   },
 ]
 
-const SPATIAL_TRANSLATION_CHAPTER: YcChapterProject[] = [
-  {
-    slug: 'automotive-booth',
-    title: 'Automotive Exhibition Booths',
-    summary:
-      'Custom structural pavilions, double-deck builds, and showroom staging for Suzuki, Hino & expo partners.',
-    category: 'Booth Production',
-    photo: boothSuzukiMain,
-    alt: 'Custom automotive exhibition booth built for Suzuki Indonesia',
-  },
+const GLOBAL_NETWORK_CHAPTER: YcChapterProject[] = [
   {
     slug: 'translation-portfolio',
     title: 'ISO 4043 Simultaneous Interpretation',
     summary:
       'Multilingual conference booths, Sennheiser receivers, and technical AV for World Bank & embassies.',
     category: 'Translation & AV',
-    photo: translationBooth,
+    photo: translationBoothHero,
     alt: 'ISO 4043 soundproof simultaneous interpreter booth setup',
+  },
+  {
+    slug: 'backstagers-network',
+    title: 'Backstagers Indonesia Network',
+    summary:
+      'Official members of Indonesia’s premier Event Services Company association advancing national standards.',
+    category: 'Industry Network',
+    photo: BRAND_ASSETS.photos.fintechSummit,
+    alt: 'Indonesia Fintech Summit collaborative national event production',
   },
 ]
 
@@ -91,8 +90,8 @@ export function YcWorkChaptersSection() {
   return (
     <div id="work-chapters">
       <YcSectorChapter
-        title="Events & Live Shows"
-        description="End-to-end MICE, national summits, corporate ceremonies, and theatrical opening shows engineered for zero-compromise execution."
+        title="Events & Summits"
+        description="End-to-end MICE, national summits, corporate ceremonies, and institutional activations engineered for zero-compromise execution."
         ctaLabel="View Services"
         ctaHref="/services"
         layout="staggered-3"
@@ -109,12 +108,12 @@ export function YcWorkChaptersSection() {
       />
 
       <YcSectorChapter
-        title="Spatial & Global"
-        description="Architectural exhibition booths and ISO 4043 simultaneous interpretation trusted by global institutions and embassies."
+        title="Global & Network"
+        description="ISO 4043 simultaneous interpretation trusted by global institutions alongside our nationwide industry collaboration network."
         ctaLabel="Company Profile"
         ctaHref="/company-profile"
         layout="split-3-5"
-        projects={SPATIAL_TRANSLATION_CHAPTER}
+        projects={GLOBAL_NETWORK_CHAPTER}
       />
     </div>
   )

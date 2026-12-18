@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { TopUtilityHeader } from '@/components/layout/TopUtilityHeader'
-import { FloatingBottomDock } from '@/components/layout/FloatingBottomDock'
 import { YcFooter } from '@/components/layout/YcFooter'
 
 export function DetailLayout() {
@@ -43,8 +42,6 @@ export function DetailLayout() {
       </main>
 
       <YcFooter />
-
-      <FloatingBottomDock />
     </div>
   )
 }

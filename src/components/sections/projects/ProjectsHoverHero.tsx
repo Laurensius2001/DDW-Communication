@@ -32,9 +32,9 @@ export function ProjectsHoverHero({ onJumpToAll }: ProjectsHoverHeroProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-[family-name:var(--font-display)] text-[52px] leading-[0.94] font-bold tracking-[-0.03em] text-ddw-charcoal sm:text-[68px] lg:text-[82px]"
+              className="font-[family-name:var(--font-display)] text-[48px] leading-[0.92] font-bold tracking-[-0.03em] text-ddw-charcoal uppercase sm:text-[64px] lg:text-[72px] xl:text-[82px]"
             >
-              Projects
+              BUILT DIFFERENT
             </motion.h1>
 
             <motion.p
@@ -54,25 +54,27 @@ export function ProjectsHoverHero({ onJumpToAll }: ProjectsHoverHeroProps) {
             className="lg:col-span-2"
           >
             <ul className="flex flex-col gap-1.5">
-              {/* Top "All projects" entry */}
-              <li>
+              {/* Top editorial manifesto jump-to-all entry */}
+              <li className="mb-2.5">
                 <button
                   type="button"
                   onClick={onJumpToAll}
                   onMouseEnter={() => setIsAllFocused(true)}
                   onFocus={() => setIsAllFocused(true)}
                   className={cn(
-                    'group inline-flex cursor-pointer items-center gap-2 py-0.5 text-left font-[family-name:var(--font-display)] text-[24px] leading-[1.15] font-bold tracking-[-0.025em] transition-colors duration-200 sm:text-[28px] xl:text-[31px]',
+                    'group inline-flex cursor-pointer items-center gap-1.5 py-0.5 text-left font-[family-name:var(--font-display)] text-[13.5px] leading-tight font-bold tracking-[-0.015em] whitespace-nowrap transition-colors duration-200 sm:text-[15px] lg:text-[13px] xl:text-[15px]',
                     isAllFocused
                       ? 'text-ddw-charcoal'
                       : 'text-ddw-stone hover:text-ddw-charcoal',
                   )}
                 >
-                  <span>All projects</span>
+                  <span>
+                    More than what we do. It&apos;s what sets us apart.
+                  </span>
                   <ArrowRight
                     aria-hidden="true"
                     className={cn(
-                      'h-4 w-4 shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-5 sm:w-5',
+                      'h-3.5 w-3.5 shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-4 sm:w-4',
                       isAllFocused
                         ? 'text-ddw-champagne opacity-100 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:-rotate-45'
                         : 'text-ddw-stone/60 opacity-60 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:-rotate-45 group-hover:text-ddw-champagne group-hover:opacity-100',

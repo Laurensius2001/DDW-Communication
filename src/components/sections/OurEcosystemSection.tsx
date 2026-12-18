@@ -5,6 +5,7 @@ import {
   buildWhatsAppUrl,
 } from '@/lib/site-config'
 import { EcosystemBrandCard } from '@/components/sections/EcosystemBrandCard'
+import { ClientLogosShowcase } from '@/components/sections/brands/ClientLogosShowcase'
 
 export function OurEcosystemSection() {
   const { ecosystem } = SITE_CONFIG
@@ -108,11 +109,14 @@ export function OurEcosystemSection() {
         </motion.div>
 
         {/* Side-by-Side Subsidiary Showcase: IDD COMM & RMJ */}
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-7">
+        <div className="mt-14 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-10">
           {ecosystem.subsidiaries.map((brand, idx) => (
             <EcosystemBrandCard key={brand.id} brand={brand} index={idx} />
           ))}
         </div>
+
+        {/* Selected Clients & Institutions (14 individually extracted transparent logos) */}
+        <ClientLogosShowcase />
       </div>
     </section>
   )
