@@ -265,36 +265,5 @@ export function DetailChapterInsert({ item }: DetailChapterInsertProps) {
     )
   }
 
-  if (item.externalLinks && item.externalLinks.length > 0) {
-    return (
-      <div className="border-y border-ddw-charcoal/12 py-8">
-        <p className="text-[11px] font-bold tracking-[0.16em] text-ddw-stone-dark uppercase">
-          Featured Video &amp; Reel Showcases
-        </p>
-        <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
-          {item.externalLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="yc-pill-btn text-[12px]"
-            >
-              <span aria-hidden="true" className="yc-arrow-in">
-                &rarr;
-              </span>
-              <span>
-                {link.label} ({link.platform})
-              </span>
-              <span aria-hidden="true" className="yc-arrow-out">
-                &rarr;
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
   return null
 }

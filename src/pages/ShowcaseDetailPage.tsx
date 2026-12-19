@@ -480,12 +480,14 @@ function ShowcaseDetailContent({
           </div>
         </section>
 
-        {/* Special Chapter Module Insert (Leadership / MURI / Awards / Translation / Backstagers / Video Links) */}
-        <section className="relative z-10 pb-14 md:pb-20">
-          <div className="yc-container">
-            <DetailChapterInsert item={item} />
-          </div>
-        </section>
+        {/* Special Chapter Module Insert (Leadership / MURI / Awards / Translation / Backstagers) */}
+        {item.layout !== 'gallery' && (
+          <section className="relative z-10 pb-14 md:pb-20">
+            <div className="yc-container">
+              <DetailChapterInsert item={item} />
+            </div>
+          </section>
+        )}
 
         {/* Borderless 3-2-3 Editorial Gallery (2-zone large & 3-zone small rhythm, zero plinth box) */}
         <DetailEditorialGallery

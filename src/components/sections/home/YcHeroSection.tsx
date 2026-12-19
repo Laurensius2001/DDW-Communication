@@ -44,84 +44,27 @@ export function YcHeroSection() {
       {/* Full-Viewport Sculptural 3D Animated Organic Tube (Your Creative signature) */}
       <YcHeroTubeCanvas />
 
-      {/* 1. Top Monumental Edge-to-Edge Full-Width Wordmark — choreographed masked rise after preloader */}
+      {/* 1. Top Monumental Edge-to-Edge Headline — choreographed masked rise after preloader */}
       <div className="yc-container relative z-20">
-        <div className="overflow-hidden">
+        <div className="@container overflow-hidden">
           <motion.div
             initial={{ opacity: 0, y: '92%' }}
             animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: '92%' }}
             transition={{ duration: 0.92, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full will-change-transform"
+            className="w-full py-1 will-change-transform md:py-2"
           >
-            {/* Mobile: Taller condensed Swiss wordmark with identical edge-to-edge width */}
-            <svg
-              viewBox="0 0 1440 308"
-              role="img"
-              aria-label="DDW COMM"
-              className="block h-auto w-full overflow-visible select-none md:hidden"
-            >
-              <text
-                x={0}
-                y={274}
-                fontSize={320}
-                fontWeight={800}
-                letterSpacing="-0.025em"
-                wordSpacing="18px"
-                textLength={1380}
-                lengthAdjust="spacingAndGlyphs"
-                style={{ fontFamily: 'var(--font-display)' }}
-                className="fill-ddw-charcoal"
-              >
-                DDW COMM
-              </text>
-              <text
-                x={1394}
-                y={274}
-                fontSize={34}
-                fontWeight={700}
-                style={{ fontFamily: 'var(--font-display)' }}
-                className="fill-ddw-charcoal"
-              >
-                TM
-              </text>
-            </svg>
-
-            {/* Desktop: Classic wide edge-to-edge wordmark */}
-            <svg
-              viewBox="0 0 1440 232"
-              role="img"
-              aria-label="DDW COMM"
-              className="hidden h-auto w-full overflow-visible select-none md:block"
-            >
-              <text
-                x={0}
-                y={198}
-                fontSize={238}
-                fontWeight={800}
-                letterSpacing="-0.02em"
-                wordSpacing="26px"
-                textLength={1380}
-                lengthAdjust="spacing"
-                style={{ fontFamily: 'var(--font-display)' }}
-                className="fill-ddw-charcoal"
-              >
-                DDW COMM
-              </text>
-              <text
-                x={1396}
-                y={198}
-                fontSize={30}
-                fontWeight={700}
-                style={{ fontFamily: 'var(--font-display)' }}
-                className="fill-ddw-charcoal"
-              >
-                TM
-              </text>
-            </svg>
+            <p className="font-[family-name:var(--font-display)] w-full text-center text-[clamp(24px,8.6cqw,164px)] leading-none tracking-[0.11em] whitespace-nowrap text-ddw-charcoal uppercase select-none sm:tracking-[0.13em] md:text-[clamp(48px,8.8cqw,172px)]">
+              <span className="font-normal text-ddw-charcoal/80">
+                EVENT, BUT{' '}
+              </span>
+              <span className="font-extrabold tracking-[0.04em] text-ddw-charcoal">
+                LOUDER
+              </span>
+            </p>
           </motion.div>
         </div>
 
-        {/* Official Tagline Bar aligned left under the wordmark (Swiss editorial split on desktop) */}
+        {/* Supporting Positioning Bar under the hero headline */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
@@ -130,15 +73,9 @@ export function YcHeroSection() {
             delay: 0.12,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mt-2.5 flex flex-col gap-1.5 border-t border-ddw-charcoal/12 pt-3 sm:mt-3 sm:gap-2 sm:pt-3.5 md:mt-3.5 md:pt-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4"
+          className="mt-2.5 flex items-center justify-center border-t border-ddw-charcoal/12 pt-3 sm:mt-3 sm:pt-3.5 md:mt-3.5 md:pt-4"
         >
-          <p className="font-[family-name:var(--font-display)] self-start text-left text-[clamp(21px,6.2vw,26px)] leading-none tracking-[0.11em] whitespace-nowrap text-ddw-charcoal uppercase sm:text-[26px] sm:tracking-[0.13em] md:text-[32px] lg:self-auto lg:text-[38px] xl:text-[44px] 2xl:text-[48px]">
-            <span className="font-normal text-ddw-charcoal/80">EVENT, BUT </span>
-            <span className="font-extrabold tracking-[0.04em] text-ddw-charcoal">
-              LOUDER
-            </span>
-          </p>
-          <p className="self-end text-right text-[clamp(8.5px,2.3vw,10.5px)] leading-[1.3] font-bold tracking-[0.11em] text-ddw-stone-dark uppercase sm:text-[10.5px] sm:tracking-[0.18em] lg:self-auto lg:tracking-[0.2em] lg:whitespace-nowrap xl:text-[11px]">
+          <p className="text-center text-[clamp(8.5px,2.3vw,10.5px)] leading-[1.3] font-bold tracking-[0.11em] text-ddw-stone-dark uppercase sm:text-[10.5px] sm:tracking-[0.18em] lg:tracking-[0.2em] lg:whitespace-nowrap xl:text-[11px]">
             Why One Integrated Agency &middot; Less Complexity, More Impact
           </p>
         </motion.div>

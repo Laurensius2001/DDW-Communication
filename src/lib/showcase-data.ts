@@ -34,12 +34,6 @@ export interface ShowcaseMediaItem {
   aspect?: 'landscape' | 'square' | 'wide'
 }
 
-export interface ShowcaseExternalLink {
-  label: string
-  platform: string
-  href: string
-}
-
 export type ShowcaseLayoutType =
   | 'team-leadership'
   | 'national-achievements'
@@ -63,7 +57,6 @@ export interface ShowcaseItem {
   highlights: string[]
   layout: ShowcaseLayoutType
   gallery: ShowcaseMediaItem[]
-  externalLinks?: ShowcaseExternalLink[]
   whatsappPrompt: string
 }
 
@@ -366,28 +359,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
         title: 'Brawijaya Hospital — Doctor Schedule Board',
         caption: 'Daily multi-department doctor schedule social layout',
         photo: digitalBrawijayaSchedule,
-      },
-    ],
-    externalLinks: [
-      {
-        label: 'Watch APINDO Digital Video I',
-        platform: 'Google Drive',
-        href: 'https://drive.google.com/file/d/1vM6wA17lHQDCbJHXYpaTndWqSW0ZoFd-/view?usp=drive_link',
-      },
-      {
-        label: 'Watch APINDO Digital Video II',
-        platform: 'Google Drive',
-        href: 'https://drive.google.com/file/d/11a5hKsJU_6-1eyRyPw433mrpSb7PAcVX/view?usp=drive_link',
-      },
-      {
-        label: 'Watch Suzuki Virtual Launch',
-        platform: 'YouTube',
-        href: 'https://www.youtube.com/watch?v=5zx06owStJU',
-      },
-      {
-        label: 'Watch Rumah Mahal Series',
-        platform: 'YouTube',
-        href: 'https://www.youtube.com/watch?v=1BAhc_S0qjg&t=6s',
       },
     ],
     whatsappPrompt:
