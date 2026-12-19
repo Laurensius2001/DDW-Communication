@@ -87,14 +87,22 @@ export function YcFooter() {
           <div className="flex flex-col gap-7 text-[14px] leading-[1.55] lg:col-span-2">
             <div>
               <h3 className="text-[13px] font-bold tracking-[0.04em] text-ddw-ivory">
-                Coverage
+                Head Office &amp; Coverage
               </h3>
-              <p className="mt-2 text-ddw-ivory/70">
+              <p className="mt-2 text-ddw-ivory/75">
                 {SITE_CONFIG.companyLegalName}
-                <br />
-                Jakarta &middot; Java &middot; Bali
-                <br />
-                Sumatra &middot; Kalimantan &middot; Sulawesi
+              </p>
+              <a
+                href={SITE_CONFIG.office.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 block text-[13px] leading-[1.55] text-ddw-ivory/70 transition-colors hover:text-ddw-champagne"
+              >
+                {SITE_CONFIG.office.addressLine}
+              </a>
+              <p className="mt-2 text-[12.5px] text-ddw-ivory/55">
+                Jakarta &middot; Java &middot; Bali &middot; Sumatra &middot;
+                Kalimantan &middot; Sulawesi
               </p>
             </div>
 
@@ -110,29 +118,12 @@ export function YcFooter() {
                   {SITE_CONFIG.contacts.emailPrimary}
                 </a>
                 <a
-                  href={`mailto:${SITE_CONFIG.contacts.emailSecondary}`}
-                  className="break-all transition-colors hover:text-ddw-champagne"
-                >
-                  {SITE_CONFIG.contacts.emailSecondary}
-                </a>
-                <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-ddw-champagne"
                 >
                   {SITE_CONFIG.contacts.whatsappPrimaryDisplay}
-                </a>
-                <a
-                  href={buildWhatsAppUrl(
-                    "Hello DDW Communication, I'd like to discuss a project collaboration.",
-                    SITE_CONFIG.contacts.whatsappSecondaryRaw,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-ddw-champagne"
-                >
-                  {SITE_CONFIG.contacts.whatsappSecondaryDisplay}
                 </a>
               </div>
             </div>

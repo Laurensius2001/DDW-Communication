@@ -13,7 +13,7 @@ import {
 } from '@/components/common/SocialIcons'
 
 export function ContactChannelsGrid() {
-  const { contacts, companyLegalName } = SITE_CONFIG
+  const { contacts, office, companyLegalName } = SITE_CONFIG
 
   const handleCopy = async (value: string, label: string) => {
     try {
@@ -36,16 +36,6 @@ export function ContactChannelsGrid() {
       external: true,
     },
     {
-      label: 'Secondary Line',
-      value: contacts.whatsappSecondaryDisplay,
-      copyValue: '0817874959',
-      href: buildWhatsAppUrl(
-        "Hello DDW Communication, I'd like to connect regarding a collaboration.",
-        contacts.whatsappSecondaryRaw,
-      ),
-      external: true,
-    },
-    {
       label: 'Corporate Email',
       value: contacts.emailPrimary,
       copyValue: contacts.emailPrimary,
@@ -53,11 +43,11 @@ export function ContactChannelsGrid() {
       external: false,
     },
     {
-      label: 'Direct Email',
-      value: contacts.emailSecondary,
-      copyValue: contacts.emailSecondary,
-      href: `mailto:${contacts.emailSecondary}`,
-      external: false,
+      label: 'Head Office · Google Maps',
+      value: office.addressLine,
+      copyValue: office.addressLine,
+      href: office.mapsUrl,
+      external: true,
     },
   ]
 

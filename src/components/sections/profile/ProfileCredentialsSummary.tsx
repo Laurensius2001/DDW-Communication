@@ -11,6 +11,7 @@ export function ProfileCredentialsSummary() {
     whoWeAre,
     achievements,
     contacts,
+    office,
   } = SITE_CONFIG
 
   const factsheet = [
@@ -22,6 +23,11 @@ export function ProfileCredentialsSummary() {
     { label: 'Chief Executive Officer', value: leadership.ceo.name },
     { label: 'Commissioner (PT IDD)', value: leadership.commissioner.name },
     { label: 'Industry Experience', value: '16+ Years in IMC & Creative Services' },
+    {
+      label: 'Head Office',
+      value: office.addressLine,
+      href: office.mapsUrl,
+    },
     {
       label: 'Team Locations & Regions',
       value: whoWeAre.regions.join(' · '),
@@ -39,7 +45,11 @@ export function ProfileCredentialsSummary() {
       label: 'Industry Association',
       value: 'Backstagers Indonesia Event Management Association (Jakarta)',
     },
-    { label: 'Official Email', value: contacts.emailPrimary },
+    {
+      label: 'Official Email',
+      value: contacts.emailPrimary,
+      href: `mailto:${contacts.emailPrimary}`,
+    },
   ]
 
   return (
@@ -70,7 +80,22 @@ export function ProfileCredentialsSummary() {
                     {row.label}
                   </dt>
                   <dd className="text-[14px] leading-[1.5] font-semibold text-ddw-charcoal sm:col-span-7">
-                    {row.value}
+                    {'href' in row && row.href ? (
+                      <a
+                        href={row.href}
+                        target={row.href.startsWith('http') ? '_blank' : undefined}
+                        rel={
+                          row.href.startsWith('http')
+                            ? 'noopener noreferrer'
+                            : undefined
+                        }
+                        className="underline decoration-ddw-champagne/60 underline-offset-4 transition-colors hover:text-ddw-champagne"
+                      >
+                        {row.value}
+                      </a>
+                    ) : (
+                      row.value
+                    )}
                   </dd>
                 </div>
               ))}

@@ -13,39 +13,43 @@ interface PageSeoMeta {
 const STATIC_ROUTE_META: Record<string, PageSeoMeta> = {
   '/': {
     title:
-      'DDW Communication — Event, But Louder. | Integrated Marketing & Event Organizer Jakarta',
+      'DDW Communication — Event, But Louder. | Government, BUMN, MICE & PCO Event Organizer Jakarta',
     description:
-      'PT Diansyah Dinamika Wiryamanta (DDW Communication, IDD COMM & RMJ) — Integrated Marketing Communication, Event Organizer (EO), MICE, Digital Agency, & Simultaneous Interpretation in South Jakarta, serving all of Indonesia for 16+ years.',
+      'PT Diansyah Dinamika Wiryamanta (DDW Communication, IDD COMM & RMJ) — Government & BUMN Event Organizer, International Conference Organizer (PCO Jakarta), MICE, Integrated Marketing Communication (ATL/TTL/BTL), & Simultaneous Interpretation across Indonesia.',
     canonicalPath: '/',
   },
   '/projects': {
-    title: 'Projects & Portfolio — DDW Communication | National Events, Digital & MICE',
+    title:
+      'Selected Projects & Portfolio — DDW Communication | Government, BUMN, MICE & International Conferences',
     description:
-      'Explore DDW Communication portfolios across national conferences, corporate awards, MICE, digital marketing campaigns, simultaneous interpretation, and 4 verified MURI Records across Indonesia.',
+      'Explore DDW Communication case studies across government summits, BUMN corporate awards, international conferences, MICE, digital campaigns, simultaneous interpretation, and 4 verified MURI Records across Indonesia.',
     canonicalPath: '/projects',
   },
   '/services': {
-    title: 'Services (ATL, TTL, BTL & Interpretation) — DDW Communication Indonesia',
+    title:
+      'Services (PCO, MICE, ATL, TTL, BTL & Interpretation) — DDW Communication Indonesia',
     description:
-      'One integrated partner across Above The Line (TVC, PR), Through The Line (Digital Strategy, Ads), and Below The Line (Event Organizer, MICE, Brand Activation, & ISO 4043 Simultaneous Interpretation).',
+      'Experienced event management agency & Professional Conference Organizer (PCO Jakarta) covering Government & BUMN events, MICE, Corporate Event Management, ATL/TTL/BTL integrated production, & ISO 4043 Simultaneous Interpretation.',
     canonicalPath: '/services',
   },
   '/brands': {
     title: 'Our Brands (DDW, IDD COMM & RMJ) — DDW Communication Group',
     description:
-      'Discover the DDW Communication ecosystem: DDW Communication flagship, IDD COMM (digital strategy & corporate activation), and RMJ Rekreasi Mata Jayakarta (youth markets & pop culture experiences).',
+      'Discover the DDW Communication ecosystem: DDW Communication flagship, IDD COMM (digital strategy & corporate event activation), and RMJ Rekreasi Mata Jayakarta (youth markets & pop culture experiences).',
     canonicalPath: '/brands',
   },
   '/company-profile': {
-    title: 'Company Profile & Credentials — PT Diansyah Dinamika Wiryamanta (DDW Communication)',
+    title:
+      'Company Profile & Leadership — PT Diansyah Dinamika Wiryamanta (DDW Communication)',
     description:
-      'Official company profile of DDW Communication (16+ years experience, 4 MURI Records, APEA Best Young CEO Award, Backstagers Indonesia member) headquartered in Kebayoran Baru, South Jakarta.',
+      'Official company profile of DDW Communication (16+ years experience, CEO Rizky Aria Diansyah, 4 MURI Records, APEA Best Young CEO Award, Backstagers Indonesia member) headquartered in Kebayoran Baru, South Jakarta.',
     canonicalPath: '/company-profile',
   },
   '/contact': {
-    title: 'Contact Us — DDW Communication | South Jakarta Office & WhatsApp Inquiry',
+    title:
+      'Contact Us — DDW Communication | South Jakarta Office, Email & WhatsApp Inquiry',
     description:
-      'Connect with DDW Communication (Jl. KHM. Naim III No.7, North Cipete, Kebayoran Baru, South Jakarta 12150) via WhatsApp or email for national events, MICE, interpretation, and integrated campaigns.',
+      'Contact DDW Communication (Jl. KHM. Naim III No.7, North Cipete, Kebayoran Baru, South Jakarta 12150) via WhatsApp +62 812-9904-9999 or rizky.diansyah@ddwcomm.com for government, BUMN, corporate & international events.',
     canonicalPath: '/contact',
   },
 }
@@ -104,3 +108,4 @@ export function RouteSeoManager() {
 
   return null
 }
+

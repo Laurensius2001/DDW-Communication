@@ -82,7 +82,6 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 const WHATSAPP_PRIMARY_NUMBER = '6281299049999'
-const WHATSAPP_SECONDARY_NUMBER = '62817874959'
 
 export function buildWhatsAppUrl(
   message = "Hello DDW Communication, I'd like to discuss a potential project or collaboration.",
@@ -116,10 +115,7 @@ export const SITE_CONFIG = {
   contacts: {
     whatsappPrimaryDisplay: '+62 812-9904-9999',
     whatsappPrimaryRaw: WHATSAPP_PRIMARY_NUMBER,
-    whatsappSecondaryDisplay: '+62 817-874-959',
-    whatsappSecondaryRaw: WHATSAPP_SECONDARY_NUMBER,
-    emailPrimary: 'rizky.diansyah@ddwcommunication.com',
-    emailSecondary: 'rizky.diansyah1982@gmail.com',
+    emailPrimary: 'rizky.diansyah@ddwcomm.com',
     instagramHandle: '@ddwcomm',
     instagramUrl: 'https://www.instagram.com/ddwcomm/',
     linkedinUrl: 'https://www.linkedin.com/',
@@ -127,6 +123,51 @@ export const SITE_CONFIG = {
     // Replace with final public Google Drive PDF link once approved by DDW
     companyProfilePdfUrl: 'https://canva.link/gb8d9e9rkdtpqak',
   },
+
+  office: {
+    label: 'Head Office',
+    addressLine:
+      'Jl. KHM. Naim III No.7, RT.7/RW.9, North Cipete, Kebayoran Baru, South Jakarta City, Jakarta 12150',
+    mapsUrl: 'https://share.google/bsiQoijGhk6caGOQH',
+    latitude: -6.264565283737381,
+    longitude: 106.80889149999649,
+  },
+
+  faqs: [
+    {
+      question: 'Who is DDW Communication and what does the group specialize in?',
+      answer:
+        'DDW Communication (PT Diansyah Dinamika Wiryamanta) is an integrated marketing communication, event management (Event Organizer), Professional Conference Organizer (PCO), MICE, and creative production group headquartered in South Jakarta. Operating for over 16 years since 2010 alongside specialized units IDD COMM and RMJ (Rekreasi Mata Jayakarta), DDW serves government ministries, state-owned enterprises (BUMN), multinational corporations, embassies, and international associations across Indonesia.',
+    },
+    {
+      question:
+        'Is DDW Communication experienced in handling Government, BUMN, and International Conferences?',
+      answer:
+        'Yes. DDW Communication has extensive experience managing high-protocol government forums, state-owned enterprise (BUMN) mandates, and international conferences across Indonesia — including presidential and ministerial protocol productions, national summits (HIPMI, Munas Japnas, Indonesia Fintech Summit), corporate excellence awards (Pegadaian, BTN), and diplomatic or multilateral events (World Bank Event, Canadian Embassy, AFSN Forum).',
+    },
+    {
+      question: 'What integrated services are covered under ATL, TTL, and BTL?',
+      answer:
+        'As one integrated partner, DDW delivers Above The Line (TVC production, media placement, media management & PR), Through The Line via IDD COMM (digital strategy, social media management, digital advertising, virtual launches), and Below The Line (MICE, national conferences, corporate event management, exhibition & stage production, brand activation, youth festivals via RMJ, and simultaneous event interpretation).',
+    },
+    {
+      question:
+        'Does DDW Communication provide simultaneous interpretation and translation booths?',
+      answer:
+        'Yes. DDW Communication operates a dedicated translation and interpretation division providing certified conference interpreters, document translation, ISO 4043 full interpreter booths, Mixtech translator receivers, and Sennheiser interpreter headphones and delegate microphones with full on-site technical AV support.',
+    },
+    {
+      question: 'Can DDW Communication execute events outside Jakarta?',
+      answer:
+        'Yes. While headquartered in Kebayoran Baru, South Jakarta, DDW Communication maintains active on-ground creative and production execution teams across six major regions of Indonesia: Jakarta, Java, Bali, Sumatra, Kalimantan, and Sulawesi.',
+    },
+    {
+      question:
+        'Where is the DDW Communication office located and how can we request a proposal?',
+      answer:
+        'Our head office is located at Jl. KHM. Naim III No.7, RT.7/RW.9, North Cipete, Kebayoran Baru, South Jakarta City, Jakarta 12150. To discuss an upcoming government summit, corporate event, MICE conference, or integrated campaign, contact us directly via WhatsApp at +62 812-9904-9999 or email rizky.diansyah@ddwcomm.com.',
+    },
+  ],
 
   hero: {
     eyebrow: 'PT DIANSYAH DINAMIKA WIRYAMANTA • INTEGRATED COMMUNICATIONS',
