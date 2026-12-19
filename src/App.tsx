@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { BootPreloaderController } from '@/components/common/BootPreloaderController'
+import { RouteSeoManager } from '@/components/common/RouteSeoManager'
 import { FloatingBottomDock } from '@/components/layout/FloatingBottomDock'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { DetailLayout } from '@/components/layout/DetailLayout'
@@ -68,6 +69,7 @@ export function App() {
   return (
     <>
       <Suspense fallback={<PageFallback />}>
+        <RouteSeoManager />
         <BootPreloaderController />
         <Routes>
           <Route element={<MainLayout />}>

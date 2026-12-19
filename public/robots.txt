@@ -1,0 +1,38 @@
+# DDW Communication — https://ddwcomm.com
+# Allow standard search engines and AI search/retrieval crawlers
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & assistant crawlers (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://ddwcomm.com/sitemap.xml
+# AI-readable company summaries:
+# https://ddwcomm.com/llms.txt
+# https://ddwcomm.com/llms-full.txt
