@@ -154,7 +154,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     layout: 'team-leadership',
     gallery: [
       {
-        title: 'Munas L. Japnas Jakarta',
+        title: 'Munas Japnas Jakarta',
         caption: 'Full production crew at The Ritz-Carlton Jakarta, Pacific Place',
         photo: BRAND_ASSETS.photos.munasJapnas,
         aspect: 'wide',
@@ -215,7 +215,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     layout: 'national-achievements',
     gallery: [
       {
-        title: 'Munas L. Japnas Jakarta',
+        title: 'Munas Japnas Jakarta',
         caption: 'National-scale conference execution',
         photo: BRAND_ASSETS.photos.munasJapnas,
       },

@@ -8,12 +8,12 @@ import {
 const EVENTS_CHAPTER: YcChapterProject[] = [
   {
     slug: 'event-portfolio',
-    title: 'Munas L. Japnas & National Summits',
+    title: 'Munas Japnas & National Summits',
     summary:
       'High-protocol national conventions, VIP diplomatic staging, and full-scale MICE execution.',
     category: 'Event & MICE',
     photo: BRAND_ASSETS.photos.munasJapnas,
-    alt: 'Munas L. Japnas national convention stage and hall production',
+    alt: 'Munas Japnas national convention stage and hall production',
   },
   {
     slug: 'event-portfolio',

@@ -354,7 +354,7 @@ export const SITE_CONFIG = {
       },
       {
         id: 'munas-japnas',
-        title: 'Munas L. Japnas Jakarta',
+        title: 'Munas Japnas Jakarta',
         category: 'National Conference',
         brand: 'DDW',
         pillar: 'BTL',
