@@ -134,7 +134,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     category: 'Leadership & Crew',
     brand: 'DDW GROUP',
     pillar: 'PEOPLE',
-    year: 'EST. 2010',
+    year: 'EST. 2009',
     coverPhoto: BRAND_ASSETS.photos.hipmiTeam,
     coverAlt: 'DDW Communication production team on stage at 50th HIPMI National Summit',
     summary:

@@ -6,6 +6,7 @@ import { BRAND_ASSETS, SITE_CONFIG } from '@/lib/site-config'
 import {
   InstagramIcon,
   LinkedInIcon,
+  YouTubeIcon,
 } from '@/components/common/SocialIcons'
 import { cn } from '@/lib/utils'
 
@@ -133,7 +134,7 @@ export function TopUtilityHeader({
           )}
         </motion.div>
 
-        {/* Right: Outlined Pill Cluster (CONTACT -> + IG + LI) — hidden at Home top on desktop & mobile, reveals in sync with logo */}
+        {/* Right: Outlined Pill Cluster (CONTACT -> + IG + LI + YT) — hidden at Home top on desktop & mobile, reveals in sync with logo */}
         <motion.div
           initial={false}
           animate={{
@@ -171,11 +172,11 @@ export function TopUtilityHeader({
             aria-label="Instagram DDW Communication"
             className={
               inverted
-                ? 'yc-icon-pill h-11! w-11! border-ddw-ivory/80! bg-black/25! text-ddw-ivory! hover:bg-ddw-ivory! hover:text-ddw-charcoal! md:h-[38px]! md:w-[38px]!'
-                : 'yc-icon-pill h-11! w-11! md:h-[38px]! md:w-[38px]!'
+                ? 'yc-icon-pill h-10! w-10! border-ddw-ivory/80! bg-black/25! text-ddw-ivory! hover:bg-ddw-ivory! hover:text-ddw-charcoal! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
+                : 'yc-icon-pill h-10! w-10! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
             }
           >
-            <InstagramIcon className="h-[19px] w-[19px] md:h-[15px] md:w-[15px]" />
+            <InstagramIcon className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px] md:h-[15px] md:w-[15px]" />
           </a>
 
           <a
@@ -185,11 +186,25 @@ export function TopUtilityHeader({
             aria-label="LinkedIn DDW Communication"
             className={
               inverted
-                ? 'yc-icon-pill h-11! w-11! border-ddw-ivory/80! bg-black/25! text-ddw-ivory! hover:bg-ddw-ivory! hover:text-ddw-charcoal! md:h-[38px]! md:w-[38px]!'
-                : 'yc-icon-pill h-11! w-11! md:h-[38px]! md:w-[38px]!'
+                ? 'yc-icon-pill h-10! w-10! border-ddw-ivory/80! bg-black/25! text-ddw-ivory! hover:bg-ddw-ivory! hover:text-ddw-charcoal! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
+                : 'yc-icon-pill h-10! w-10! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
             }
           >
-            <LinkedInIcon className="h-[19px] w-[19px] md:h-[15px] md:w-[15px]" />
+            <LinkedInIcon className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px] md:h-[15px] md:w-[15px]" />
+          </a>
+
+          <a
+            href={SITE_CONFIG.contacts.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube DDW Communication"
+            className={
+              inverted
+                ? 'yc-icon-pill h-10! w-10! border-ddw-ivory/80! bg-black/25! text-ddw-ivory! hover:bg-ddw-ivory! hover:text-ddw-charcoal! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
+                : 'yc-icon-pill h-10! w-10! sm:h-11! sm:w-11! md:h-[38px]! md:w-[38px]!'
+            }
+          >
+            <YouTubeIcon className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px] md:h-[15px] md:w-[15px]" />
           </a>
         </motion.div>
       </div>

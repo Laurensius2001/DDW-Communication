@@ -115,7 +115,7 @@ export function WhoWeAreSection() {
                 className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <span className="absolute top-4 left-4 rounded-full bg-ddw-white px-3.5 py-1 text-[11px] font-semibold tracking-[0.06em] text-ddw-charcoal uppercase shadow-xs">
-                Est. 2010
+                Est. 2009
               </span>
             </div>
 

@@ -44,7 +44,7 @@ const ROUTES = [
     <h2>DDW Communication (PT Diansyah Dinamika Wiryamanta)</h2>
     <p>Experienced Indonesian event management agency, Government &amp; BUMN Event Organizer, International Conference Organizer / Professional Conference Organizer (PCO Jakarta), MICE event management company, and integrated marketing communication group operating for 16+ years across Jakarta, Java, Bali, Sumatra, Kalimantan, and Sulawesi.</p>
     <ul>
-      <li>16+ Years of Experience (Since 2010)</li>
+      <li>16+ Years of Experience (Since 2009)</li>
       <li>4 Verified MURI Records (Plaza Indonesia, Suzuki, OneFest, 60Fest)</li>
       <li>3 International Recognitions (APEA Best Young CEO Award 2014, ACES Award 2017 Nominee, BID Award London 2018 Nominee)</li>
       <li>Official Member of Backstagers Indonesia Event Management Association</li>
@@ -107,7 +107,7 @@ const ROUTES = [
   <section>
     <h2>Frequently Asked Questions</h2>
     <h3>Who is DDW Communication and what does the group specialize in?</h3>
-    <p>DDW Communication (PT Diansyah Dinamika Wiryamanta) is an integrated marketing communication, Event Organizer, Professional Conference Organizer (PCO), MICE, and creative production group headquartered in South Jakarta serving government, BUMN, corporate, and international events across Indonesia since 2010.</p>
+    <p>DDW Communication (PT Diansyah Dinamika Wiryamanta) is an integrated marketing communication, Event Organizer, Professional Conference Organizer (PCO), MICE, and creative production group headquartered in South Jakarta serving government, BUMN, corporate, and international events across Indonesia for 16+ years since 2009.</p>
     <h3>Is DDW Communication experienced in handling Government, BUMN, and International Conferences?</h3>
     <p>Yes. DDW handles presidential and ministerial protocol productions, national summits (HIPMI, Munas Japnas, Indonesia Fintech Summit), BUMN corporate awards (Pegadaian, BTN), and international forums (World Bank Event, Canadian Embassy, AFSN Forum).</p>
     <h3>Does DDW Communication provide simultaneous interpretation and translation booths?</h3>
@@ -129,7 +129,7 @@ const ROUTES = [
     bodyHtml: `
 <main>
   <h1>Selected Projects &amp; Portfolios — Government, BUMN, Corporate &amp; International Events</h1>
-  <p>Over 16 years of proven execution across national summits, corporate excellence awards, exhibitions, digital campaigns, and simultaneous interpretation across Indonesia.</p>
+  <p>16+ years of proven execution across national summits, corporate excellence awards, exhibitions, digital campaigns, and simultaneous interpretation across Indonesia.</p>
   <ul>
     <li><a href="/showcase/event-portfolio">Live Experiences — BTN Asset Sales Festival, Pegadaian Excellence Award, 50th HIPMI National Summit, National Job Fair JCC, TEDxYouth @ SPH</a></li>
     <li><a href="/showcase/digital-portfolio">Digital Impact — BYD Haka Auto Indonesia, APINDO, Suzuki Finance Virtual Launch, Brawijaya Hospital, Chrisye Music Fest</a></li>
@@ -209,6 +209,8 @@ const ROUTES = [
     <li>Corporate Email: <a href="mailto:rizky.diansyah@ddwcomm.com">rizky.diansyah@ddwcomm.com</a></li>
     <li>Head Office: <a href="${OFFICE_MAPS_URL}">${OFFICE_ADDRESS}</a></li>
     <li>Instagram: <a href="https://www.instagram.com/ddwcomm/">@ddwcomm</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/company/ddwcomm/">DDW Communication</a></li>
+    <li>YouTube: <a href="https://youtube.com/@ddwpro?si=dOZJGm7ZEcwqKVwB">@ddwpro</a></li>
   </ul>
   ${NAV_LINKS_HTML}
   ${FOOTER_HTML}

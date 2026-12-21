@@ -118,7 +118,9 @@ export const SITE_CONFIG = {
     emailPrimary: 'rizky.diansyah@ddwcomm.com',
     instagramHandle: '@ddwcomm',
     instagramUrl: 'https://www.instagram.com/ddwcomm/',
-    linkedinUrl: 'https://www.linkedin.com/',
+    linkedinUrl: 'https://www.linkedin.com/company/ddwcomm/',
+    youtubeHandle: '@ddwpro',
+    youtubeUrl: 'https://youtube.com/@ddwpro?si=dOZJGm7ZEcwqKVwB',
     linktreeUrl: 'https://linktr.ee/ddwcommunication',
     // Replace with final public Google Drive PDF link once approved by DDW
     companyProfilePdfUrl: 'https://canva.link/gb8d9e9rkdtpqak',
@@ -137,7 +139,7 @@ export const SITE_CONFIG = {
     {
       question: 'Who is DDW Communication and what does the group specialize in?',
       answer:
-        'DDW Communication (PT Diansyah Dinamika Wiryamanta) is an integrated marketing communication, event management (Event Organizer), Professional Conference Organizer (PCO), MICE, and creative production group headquartered in South Jakarta. Operating for over 16 years since 2010 alongside specialized units IDD COMM and RMJ (Rekreasi Mata Jayakarta), DDW serves government ministries, state-owned enterprises (BUMN), multinational corporations, embassies, and international associations across Indonesia.',
+        'DDW Communication (PT Diansyah Dinamika Wiryamanta) is an integrated marketing communication, event management (Event Organizer), Professional Conference Organizer (PCO), MICE, and creative production group headquartered in South Jakarta. Operating for 16+ years since 2009 alongside specialized units IDD COMM and RMJ (Rekreasi Mata Jayakarta), DDW serves government ministries, state-owned enterprises (BUMN), multinational corporations, embassies, and international associations across Indonesia.',
     },
     {
       question:

@@ -10,6 +10,7 @@ import {
 import {
   InstagramIcon,
   LinkedInIcon,
+  YouTubeIcon,
 } from '@/components/common/SocialIcons'
 
 export function ContactChannelsGrid() {
@@ -123,6 +124,19 @@ export function ContactChannelsGrid() {
                 <span className="inline-flex items-center gap-2.5">
                   <LinkedInIcon className="h-4 w-4 shrink-0" />
                   <span>LinkedIn Official</span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ddw-stone-dark transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45 group-hover:text-ddw-charcoal" />
+              </a>
+
+              <a
+                href={contacts.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex w-full items-center justify-between gap-3 py-3 transition-colors hover:text-ddw-champagne sm:inline-flex sm:w-auto sm:justify-start sm:gap-2 sm:py-0"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <YouTubeIcon className="h-4 w-4 shrink-0" />
+                  <span>YouTube {contacts.youtubeHandle}</span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ddw-stone-dark transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45 group-hover:text-ddw-charcoal" />
               </a>

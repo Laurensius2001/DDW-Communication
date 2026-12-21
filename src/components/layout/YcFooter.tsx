@@ -8,6 +8,7 @@ import {
 import {
   InstagramIcon,
   LinkedInIcon,
+  YouTubeIcon,
 } from '@/components/common/SocialIcons'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -30,7 +31,7 @@ export function YcFooter() {
               <p className="text-ddw-ivory/70">
                 One integrated partner across Above The Line, Through The Line,
                 and Below The Line solutions &mdash; trusted by institutions,
-                state-owned enterprises, and global brands for over 16 years.
+                state-owned enterprises, and global brands for 16+ years.
               </p>
             </div>
 
@@ -150,6 +151,15 @@ export function YcFooter() {
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ddw-ivory/35 text-ddw-ivory transition-colors hover:border-ddw-champagne hover:bg-ddw-champagne hover:text-ddw-charcoal"
                 >
                   <LinkedInIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href={SITE_CONFIG.contacts.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube DDW Communication"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ddw-ivory/35 text-ddw-ivory transition-colors hover:border-ddw-champagne hover:bg-ddw-champagne hover:text-ddw-charcoal"
+                >
+                  <YouTubeIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={SITE_CONFIG.contacts.linktreeUrl}
