@@ -7,13 +7,6 @@ import digitalBrawijayaBraveheart from '@/assets/photos/digital-brawijaya-braveh
 import digitalAlvaBananazJapnas from '@/assets/photos/digital-alva-bananaz-japnas.webp'
 import digitalKn30Codestrt from '@/assets/photos/digital-kn30-codestrt.webp'
 import digitalEarophRamadanDome from '@/assets/photos/digital-earoph-ramadan-dome.webp'
-import digitalBrawijaya1 from '@/assets/photos/digital-brawijaya-1.webp'
-import digitalBrawijaya2 from '@/assets/photos/digital-brawijaya-2.webp'
-import digitalBrawijaya3 from '@/assets/photos/digital-brawijaya-3.webp'
-import digitalBrawijaya4 from '@/assets/photos/digital-brawijaya-4.webp'
-import digitalBrawijaya5 from '@/assets/photos/digital-brawijaya-5.webp'
-import digitalBrawijaya6 from '@/assets/photos/digital-brawijaya-6.webp'
-import digitalBrawijayaSchedule from '@/assets/photos/digital-brawijaya-schedule.webp'
 import digitalApindoGita from '@/assets/photos/digital-apindo-gita.webp'
 import digitalApindoChannel from '@/assets/photos/digital-apindo-channel.webp'
 import digitalRumahMahal from '@/assets/photos/digital-rumah-mahal.webp'
@@ -358,47 +351,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
         title: 'Rumah Mahal Digital Series',
         caption: 'YouTube content production & motion graphics packaging',
         photo: digitalRumahMahal,
-      },
-      {
-        title: 'Brawijaya Hospital — Gejala Batu Ginjal',
-        caption: 'Educational medical awareness carousel design',
-        photo: digitalBrawijaya1,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Kebocoran Urine',
-        caption: 'Patient-friendly healthcare awareness social post',
-        photo: digitalBrawijaya2,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Faktor Resiko',
-        caption: 'Clinical infographic & risk-factor visual breakdown',
-        photo: digitalBrawijaya3,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Apa Itu Batu Ginjal?',
-        caption: 'Visual symptom & preventive health social campaign',
-        photo: digitalBrawijaya4,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Born on Pretty Numbers',
-        caption: 'Maternity campaign & promotional bundle visual',
-        photo: digitalBrawijaya5,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Konsultasi Urologi',
-        caption: 'Specialist doctor schedule & consultation highlight card',
-        photo: digitalBrawijaya6,
-        aspect: 'square',
-      },
-      {
-        title: 'Brawijaya Hospital — Doctor Schedule Board',
-        caption: 'Daily multi-department doctor schedule social layout',
-        photo: digitalBrawijayaSchedule,
       },
     ],
     whatsappPrompt:
