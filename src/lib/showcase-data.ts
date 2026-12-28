@@ -2,6 +2,11 @@ import { BRAND_ASSETS } from '@/lib/site-config'
 
 import teamDyandraExpo from '@/assets/photos/team-dyandra-expo.webp'
 import teamFintechStage from '@/assets/photos/team-fintech-stage.webp'
+import digitalBydKemnakerSummit from '@/assets/photos/digital-byd-kemnaker-summit.webp'
+import digitalBrawijayaBraveheart from '@/assets/photos/digital-brawijaya-braveheart.webp'
+import digitalAlvaBananazJapnas from '@/assets/photos/digital-alva-bananaz-japnas.webp'
+import digitalKn30Codestrt from '@/assets/photos/digital-kn30-codestrt.webp'
+import digitalEarophRamadanDome from '@/assets/photos/digital-earoph-ramadan-dome.webp'
 import digitalBrawijaya1 from '@/assets/photos/digital-brawijaya-1.webp'
 import digitalBrawijaya2 from '@/assets/photos/digital-brawijaya-2.webp'
 import digitalBrawijaya3 from '@/assets/photos/digital-brawijaya-3.webp'
@@ -268,7 +273,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     category: 'Digital Strategy & Ads',
     brand: 'IDD COMM',
     pillar: 'TTL',
-    year: '2021–2024',
+    year: '2021–2026',
     coverPhoto: BRAND_ASSETS.photos.bydDigital,
     coverAlt: 'BYD Haka Auto digital strategy and social media management showcase',
     summary:
@@ -282,6 +287,41 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     ],
     layout: 'gallery',
     gallery: [
+      {
+        title: 'BYD Haka Auto & Indonesia Productivity Summit 2025',
+        caption:
+          'From Day One brand launch & social media management (@byd_hakaauto) alongside Kemnaker RI national event digital communications',
+        photo: digitalBydKemnakerSummit,
+        aspect: 'wide',
+      },
+      {
+        title: 'Brawijaya Hospital Saharjo & BraveHeart Center',
+        caption:
+          'Healthcare social media management (@brawijayahospitalsaharjo) and From Day One doctor education reels (@braveheartcenter)',
+        photo: digitalBrawijayaBraveheart,
+        aspect: 'wide',
+      },
+      {
+        title: 'ALVA Owners Club, Bananaz & JAPNAS Golf',
+        caption:
+          'From Day One community launches & social media management for @alvaownersclub (IIMS 2025), @bananazbali & JAPNAS Golf',
+        photo: digitalAlvaBananazJapnas,
+        aspect: 'wide',
+      },
+      {
+        title: 'KN30 Run · Krida Nusantara & CODE.STRT Basketball',
+        caption:
+          'Event communications for 771 runners (99% recommend) alongside sports campaign & community engagement (@code.strt)',
+        photo: digitalKn30Codestrt,
+        aspect: 'wide',
+      },
+      {
+        title: 'EAROPH Indonesia 2025 & Ramadan Under The Dome',
+        caption:
+          'International conference digital communications (@earoph_indonesia) & official content collaboration (@ramadandome_pik2)',
+        photo: digitalEarophRamadanDome,
+        aspect: 'wide',
+      },
       {
         title: 'BYD Haka Auto Indonesia',
         caption: 'Social media visual system, highlights & automotive launch campaign',
